@@ -74,6 +74,88 @@ above — it only describes the method in prose. That is the integration task.
 5. Push to git after user confirms the fix is correct, per established
    workflow.
 
+## Second, separate integration task — y+ and u_tau formulas (stored later, same session)
+
+The thesis mentions y+ by name twice (paragraph 540, section 3.5.1 Pre-processing;
+and paragraph 542, section 3.5.2 Solver / enhanced wall treatment) and once more
+in a figure caption (Figure 3-5, "Dimensionless wall distance (y+) distribution
+on the hollow twisted square promoter surface" — paragraphs 182 and ~600).
+**Confirmed by direct search: the thesis never writes out the y+ formula or
+the friction-velocity (u_tau) formula anywhere, and never gives them equation
+numbers.** This was verified by a full-text search for "y+", "friction
+velocity", "u_tau" — only the name/target value appears, never the equations.
+
+### The two formulas to add (standard CFD definitions, not derived, just stated)
+
+y+ = (y * u_tau) / nu
+
+where y = distance from wall to the center of the first near-wall cell,
+nu = kinematic viscosity.
+
+u_tau = sqrt(tau_w / rho)
+
+where tau_w = wall shear stress, rho = fluid density. (Note: tau_w already
+appears elsewhere in the thesis as the friction-factor equation's shear
+stress term, paragraph 555, Eq. 3.15 currently — same symbol, same physical
+quantity, so this is consistent with notation already used in the document,
+not a new one.)
+
+### Where exactly to insert (decided, not a menu of options)
+
+Insert both equations in **Section 3.5.1 (Pre-processing)**, right after the
+existing sentence in paragraph 540 that ends "...targeting y+ close to 1."
+This is the first-mention location and the standard convention: define a core
+quantity once, at its first use, not in a figure caption, and not again at its
+second mention in 3.5.2 (that second mention just rides on this definition,
+no repeat needed).
+
+New paragraph text to insert (exact wording, subject to final phrasing check
+against surrounding style):
+"...targeting y+ close to 1, defined as:
+y+ = (y u_tau) / nu                                                  (3.12)
+where y is the distance from the wall to the center of the first near-wall
+cell and nu is the kinematic viscosity. The friction velocity u_tau is given
+by:
+u_tau = sqrt(tau_w / rho)                                            (3.13)
+where tau_w is the wall shear stress and rho is the fluid density. Mesh
+quality was checked against standard constraint criteria before proceeding..."
+(then paragraph 540 continues as before, unchanged after that point)
+
+### Renumbering impact (verified, not guessed)
+
+Inserting these 2 equations at position 3.12/3.13 pushes every equation from
+the CURRENT 3.12 through 3.25 (14 equations total: Re, h, Nu, f, pressure
+drop, Qu, eta_th, eta_th corrected-form, PEC x2, entropy generation x3, Be,
+Ns, exergetic efficiency) up by two numbers, becoming 3.14 through 3.27.
+
+**Cross-reference check already done:** searched the full document for any
+running-text mention of "Equation 3.12" through "Equation 3.25" or "Eq.
+(3.12)" etc. — ZERO matches found. Equations in this thesis are referenced
+only by the number printed next to each boxed equation itself, never cited
+by number in a sentence elsewhere. So the renumbering is fully self-contained
+to the 14 equation boxes themselves plus the 2 new ones — nothing else in the
+document needs to change. Re-verify this with a fresh search at execution
+time in case the file has changed since this note was written, but treat this
+as strong prior evidence the scope is clean.
+
+### Execution method (must follow, already established and user-confirmed)
+
+Use the tab-stop equation-numbering method (center tab + right tab, plain
+paragraph, m:oMath not m:oMathPara) already confirmed working in real Word
+and already applied to all 34 Chapter 3 equations — NOT the oMathPara matrix
+method, which does not stretch correctly. Same method, same content width
+(8640 twips / 5486400 EMU, center tab 4320, right tab 8640), already
+established for this document.
+
+### Standing rule for this task and the flux-equation task above
+
+Diff the whole document before/after (the same full-document structural diff
+technique used throughout this project) to prove ONLY the intended equations
+were added/renumbered, nothing else touched. Confirm with the user before
+executing. Do not ask the user for anything already answered in this note —
+the formulas, the location, and the renumbering scope are all already
+decided above.
+
 ## Also linked / do not forget this other pending item
 
 A separate TODO already exists: `TODO_figure_generation_method.md` in this
