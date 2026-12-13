@@ -1,0 +1,1054 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+
+% ------------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,multirow}
+\usepackage{fontawesome5}
+\usepackage[version=4]{mhchem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,shadows,decorations.pathmorphing,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\graphicspath{{figs/}}
+
+% ------------------------------------------------------------------
+% Colors
+% ------------------------------------------------------------------
+\definecolor{navy}{HTML}{0B2545}
+\definecolor{deep}{HTML}{13315C}
+\definecolor{solar}{HTML}{F08A24}
+\definecolor{sun}{HTML}{FFC233}
+\definecolor{teal}{HTML}{1B998B}
+\definecolor{rosered}{HTML}{C0392B}
+\definecolor{slate}{HTML}{5B6770}
+\definecolor{paper}{HTML}{F6F8FB}
+\definecolor{mint}{HTML}{2E9E5B}
+
+% ------------------------------------------------------------------
+% Beamer theme
+% ------------------------------------------------------------------
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=navy!90!black,bg=white}
+\setbeamercolor{structure}{fg=deep}
+\setbeamercolor{alerted text}{fg=solar!90!black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{itemize item}{\textcolor{solar}{\small$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\textcolor{teal}{\scriptsize$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{white}{\colorbox{deep}{\scriptsize\bfseries\insertenumlabel}}}
+\setlength{\leftmargini}{1.2em}
+
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-1.25cm]current page.north east);
+    \fill[solar] ([yshift=-1.25cm]current page.north west) rectangle ([yshift=-1.33cm]current page.north east);
+    \node[anchor=west,text=white,font=\bfseries\Large] at ([xshift=0.6cm,yshift=-0.62cm]current page.north west) {\insertframetitle};
+  \end{tikzpicture}%
+  \vspace{0.95cm}%
+}
+
+\newcounter{finalframe}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[paper] (current page.south west) rectangle ([yshift=0.42cm]current page.south east);
+    \pgfmathsetmacro{\pfrac}{\insertframenumber/\inserttotalframenumber}
+    \fill[solar] (current page.south west) rectangle ([xshift=\pfrac*\paperwidth,yshift=0.06cm]current page.south west);
+    \node[anchor=west,font=\tiny,text=slate] at ([xshift=0.5cm,yshift=0.22cm]current page.south west)
+      {N. A. Ahmed \textbar{} HTSP + Hybrid Nanofluids in PTSC Receivers \textbar{} M.S. Thesis Defense, KFUPM};
+    \node[anchor=east,font=\tiny\bfseries,text=deep] at ([xshift=-0.5cm,yshift=0.22cm]current page.south east)
+      {\insertframenumber\,/\,\inserttotalframenumber};
+  \end{tikzpicture}}
+
+% ------------------------------------------------------------------
+% Helpers
+% ------------------------------------------------------------------
+\newtcolorbox{ibox}[3][]{enhanced,colback=#2!5,colframe=#2,coltitle=white,
+  fonttitle=\bfseries\small,title={#3},boxrule=0.6pt,arc=1.6mm,
+  left=1.6mm,right=1.6mm,top=0.8mm,bottom=0.8mm,fontupper=\small,#1}
+\newtcolorbox{plainbox}[2][]{enhanced,colback=#2!7,colframe=#2!70,boxrule=0.5pt,
+  arc=1.6mm,left=1.6mm,right=1.6mm,top=0.8mm,bottom=0.8mm,fontupper=\small,#1}
+\newtcolorbox{takeaway}[1][]{enhanced,colback=navy,colframe=navy,coltext=white,arc=1.6mm,
+  boxrule=0pt,left=2mm,right=2mm,top=1mm,bottom=1mm,fontupper=\small,
+  borderline west={3pt}{0pt}{solar},#1}
+
+% big number tile:  \stat{color}{icon}{value}{label}
+\newcommand{\stat}[4]{%
+  \begin{tikzpicture}
+    \node[draw=#1,line width=0.8pt,fill=#1!6,rounded corners=2mm,minimum width=2.75cm,minimum height=1.62cm] (b) {};
+    \node[text=#1,font=\large] at ([yshift=-0.38cm]b.north) {\faIcon{#2}};
+    \node[text=#1,font=\Large\bfseries] at (b.center) {#3};
+    \node[text=slate,font=\tiny,align=center,text width=2.6cm] at ([yshift=0.3cm]b.south) {#4};
+  \end{tikzpicture}}
+
+\newcommand{\ico}[2][solar]{\textcolor{#1}{\faIcon{#2}}}
+\newcommand{\hl}[1]{\textcolor{solar!90!black}{\bfseries #1}}
+\newcommand{\tl}[1]{\textcolor{teal}{\bfseries #1}}
+\newcommand{\src}[1]{\par\vfill\hfill{\tiny\textcolor{slate}{#1}}}
+\newcommand{\HTSP}{HTSP}
+\tikzset{fw/.style={rounded corners=2mm,text width=3.9cm,minimum height=2.2cm,align=left,font=\scriptsize,inner sep=6pt,draw=#1,fill=#1!8,line width=0.7pt},
+  ic/.style={circle,fill=#1,text=white,minimum size=0.75cm,font=\small}}
+
+% section divider
+\AtBeginSection[]{%
+  {\setbeamertemplate{footline}{}
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[navy] (current page.south west) rectangle (current page.north east);
+      \fill[solar] ([xshift=1.2cm,yshift=-3.1cm]current page.north west) rectangle ++(0.18,-2.3);
+      \node[anchor=north west,text=sun,font=\bfseries\fontsize{54}{54}\selectfont]
+        at ([xshift=1.7cm,yshift=-2.6cm]current page.north west) {\thesection};
+      \node[anchor=north west,text=white,font=\bfseries\huge,text width=8.2cm,align=left]
+        at ([xshift=3.6cm,yshift=-3.0cm]current page.north west) {\insertsectionhead};
+      \node[anchor=north west,text=white!70,font=\small,text width=7.8cm,align=left]
+        at ([xshift=3.6cm,yshift=-4.6cm]current page.north west) {\sectionsub};
+      \node[text=white,opacity=0.09,font=\fontsize{120}{120}\selectfont] at ([xshift=-2.4cm,yshift=-0.9cm]current page.east) {\faIcon{\sectionicon}};
+    \end{tikzpicture}
+  \end{frame}}}
+\newcommand{\sectionicon}{sun}
+\newcommand{\sectionsub}{}
+\newcommand{\nsec}[3]{\renewcommand{\sectionicon}{#2}\renewcommand{\sectionsub}{#3}\section{#1}}
+
+% ------------------------------------------------------------------
+\title{Numerical Investigation on the Thermal Performance of Parabolic Trough Solar Collector with Central Hollow Twisted Square Promoter and Hybrid Nanofluids}
+\author{Nuradin Abdukadir Ahmed}
+\date{December 2026}
+
+\begin{document}
+
+% ==================================================================
+% TITLE
+% ==================================================================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  % sun
+  \coordinate (S) at ([xshift=-2.4cm,yshift=-2.2cm]current page.north east);
+  \foreach \a in {0,30,...,330}{\draw[sun,line width=1.4pt] ($(S)+(\a:0.62)$) -- ($(S)+(\a:0.95)$);}
+  \fill[sun] (S) circle (0.48);
+  % parabolic trough + rays
+  \coordinate (F) at ([xshift=-2.4cm,yshift=-5.15cm]current page.north east);
+  \begin{scope}[shift={($(F)+(0,-1.25)$)}]
+    \draw[white!80,line width=2.2pt,domain=-1.6:1.6,smooth,variable=\x] plot ({\x},{0.36*\x*\x});
+    \foreach \x in {-1.3,-0.7,0.7,1.3}{
+      \draw[sun,-{Stealth[length=2mm]},line width=0.7pt] (\x,2.9) -- (\x,{0.36*\x*\x});
+      \draw[sun!70,line width=0.6pt,-{Stealth[length=1.6mm]}] (\x,{0.36*\x*\x}) -- (0,0.62);}
+    \fill[solar] (0,0.69) circle (0.13);
+    \draw[white,line width=0.6pt] (0,0.69) circle (0.13);
+  \end{scope}
+  \fill[solar] ([yshift=1.05cm]current page.south west) rectangle ([yshift=1.13cm]current page.south east);
+  \node[anchor=north west,text=sun,font=\small\bfseries] at ([xshift=0.9cm,yshift=-0.8cm]current page.north west)
+    {\faIcon{graduation-cap}\enspace M.S. THESIS DEFENSE \enspace|\enspace MECHANICAL ENGINEERING};
+  \node[anchor=north west,text=white,font=\bfseries\LARGE,text width=10.6cm,align=left,font=\bfseries\Large]
+    at ([xshift=0.9cm,yshift=-1.55cm]current page.north west)
+    {\hyphenpenalty=10000\exhyphenpenalty=10000 Numerical Investigation on the Thermal Performance of a Parabolic Trough Solar Collector with a Central Hollow Twisted Square Promoter and Hybrid Nanofluids};
+  \node[anchor=north west,text=white,font=\large\bfseries] at ([xshift=0.9cm,yshift=-5.55cm]current page.north west) {Nuradin Abdukadir Ahmed};
+  \node[anchor=north west,text=white!75,font=\small,align=left] at ([xshift=0.9cm,yshift=-6.2cm]current page.north west)
+    {College of Graduate and Interdisciplinary Studies\\King Fahd University of Petroleum \& Minerals, Dhahran};
+  \node[anchor=south west,text=white!75,font=\small] at ([xshift=0.9cm,yshift=0.3cm]current page.south west) {\faIcon[regular]{calendar-alt}\enspace December 2026};
+\end{tikzpicture}
+\end{frame}}
+
+% ==================================================================
+% OUTLINE
+% ==================================================================
+\begin{frame}{Presentation Roadmap}
+\vspace{0.3cm}
+\centering
+\begin{tikzpicture}[
+  stp/.style={rounded corners=2mm,minimum width=2.55cm,minimum height=2.35cm,align=center,text width=2.35cm,font=\small,draw=none},
+  num/.style={circle,fill=white,text=navy,font=\bfseries\small,minimum size=0.55cm,inner sep=0}]
+  \foreach \i/\c/\ic/\t/\d in {
+    1/deep/sun/Introduction/{Solar thermal, PTSC, the receiver problem},
+    2/teal/search/Literature \& Gap/{Inserts, nanofluids, combined, what is missing},
+    3/solar/cogs/Methodology/{CFD model, boundary conditions, validation},
+    4/rosered/chart-line/Results/{Geometry, nanofluid, 2nd law, efficiency},
+    5/mint/flag-checkered/Conclusions/{Findings, recommended design, future work}}{
+    \node[stp,fill=\c] (s\i) at ({(\i-1)*2.85},0) {};
+    \node[text=white,font=\Large] at ([yshift=-0.55cm]s\i.north) {\faIcon{\ic}};
+    \node[text=white,font=\bfseries\small,align=center,text width=2.4cm] at ([yshift=-0.1cm]s\i.center) {\t};
+    \node[text=white!90,font=\tiny,align=center,text width=2.3cm] at ([yshift=0.42cm]s\i.south) {\d};
+    \node[num] at (s\i.north west) {\i};
+  }
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,4}{\draw[-{Stealth[length=2.5mm]},line width=1.2pt,slate] (s\i.east) -- (s\j.west);}
+\end{tikzpicture}
+
+\vspace{0.6cm}
+\begin{takeaway}[width=0.86\textwidth]
+\centering\faIcon{bullseye}\enspace\textbf{Central question:} can a hollow twisted square promoter combined with a hybrid nanofluid improve the \emph{thermal}, \emph{hydraulic} and \emph{thermodynamic} performance of a PTSC receiver, not just its Nusselt number?
+\end{takeaway}
+\end{frame}
+
+% ==================================================================
+\nsec{Introduction}{sun}{Why solar thermal, why parabolic troughs, and why the receiver tube is the bottleneck}
+% ==================================================================
+
+\begin{frame}{Why Solar Thermal Energy?}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.25em}
+  \item Fossil fuels drive \hl{CO$_2$ emissions} and climate change.
+  \item CO$_2$: \textbf{390 ppm (2011)} $\rightarrow$ \textbf{410 ppm (2018)}.
+  \item One hour of sunlight exceeds humanity's \textbf{annual} energy use.
+  \item PV converts only \textbf{10--20\%} and loses output when hot.
+  \item \tl{Solar thermal} delivers heat directly: process heat, cooling, desalination, power.
+\end{itemize}
+\column{0.5\textwidth}
+\centering
+\stat{rosered}{smog}{+20 ppm}{CO$_2$ rise in 7 years}\hspace{0.15cm}
+\stat{sun}{sun}{1 h}{of sunlight $>$ 1 year\\of global demand}\\[0.25cm]
+\stat{slate}{solar-panel}{10--20\%}{typical PV efficiency}\hspace{0.15cm}
+\stat{teal}{fire}{Heat}{solar thermal targets\\heat directly}
+\end{columns}
+\vfill
+\begin{takeaway}\faIcon{lightbulb}\enspace The challenge is not solar availability, but the \textbf{efficiency, reliability and cost} of the technology that collects it.\end{takeaway}
+\end{frame}
+
+\begin{frame}{Concentrating Collectors and the Parabolic Trough}
+\begin{columns}[T]
+\column{0.53\textwidth}
+\includegraphics[width=\linewidth]{ptsc_schematic}
+\vspace{0.15cm}
+\begin{plainbox}{deep}
+\textbf{Concentration ratio:}\quad $CR = A_c / A_r$\\[2pt]
+Higher $CR$ $\Rightarrow$ higher temperature, but tighter optical alignment.
+\end{plainbox}
+\column{0.47\textwidth}
+\begin{ibox}{deep}{\faIcon{solar-panel}\enspace PTSC at a glance}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Line focus, \textbf{single-axis} tracking
+  \item Most \textbf{mature} and widely deployed CSP technology
+  \item Medium--high temperature: process heat, steam, power
+\end{itemize}
+\end{ibox}
+\begin{ibox}{solar}{\faIcon{exclamation-triangle}\enspace Remaining limitations}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Receiver heat loss
+  \item Non-uniform circumferential flux
+  \item Limited heat-transfer capability of the fluid
+\end{itemize}
+\end{ibox}
+\end{columns}
+\src{Figure adapted from Kim et al. (2025) [3]}
+\end{frame}
+
+\begin{frame}{The Receiver Tube: Where Performance Is Won or Lost}
+\begin{columns}[c]
+\column{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  % flux arrows from bottom
+  \foreach \a/\l in {200/0.55,220/0.85,240/1.1,260/1.25,280/1.25,300/1.1,320/0.85,340/0.55}{
+    \draw[solar,line width=1.3pt,-{Stealth[length=2mm]}] (\a:{1.55+\l}) -- (\a:1.58);}
+  \foreach \a in {30,60,90,120,150}{\draw[sun!80!black,line width=0.7pt,-{Stealth[length=1.5mm]}] (\a:2.15) -- (\a:1.58);}
+  \shade[inner color=sun!40,outer color=rosered!70] (0,0) circle (1.5);
+  \fill[white] (0,0) circle (1.3);
+  \shade[top color=teal!15,bottom color=teal!45] (0,0) circle (1.3);
+  \draw[navy,line width=1pt] (0,0) circle (1.5) (0,0) circle (1.3);
+  \node[font=\scriptsize\bfseries,text=navy] at (0,0.25) {HTF};
+  \node[font=\tiny,text=navy] at (0,-0.15) {(Syltherm 800)};
+  \node[font=\scriptsize,text=solar!80!black,align=center] at (0,-3.15) {concentrated flux\\(mirror side)};
+  \node[font=\scriptsize,text=sun!60!black,align=center] at (0,2.45) {direct sun only};
+\end{tikzpicture}
+\column{0.58\textwidth}
+\begin{ibox}{rosered}{\faIcon{thermometer-full}\enspace Problem chain}
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item Flux concentrates on the \textbf{lower half}; the upper half sees direct sun only.
+  \item Weak internal convection cannot carry the heat away fast enough.
+  \item Wall temperature rises $\Rightarrow$ \textbf{radiative loss} grows.
+  \item Circumferential gradients $\Rightarrow$ \textbf{thermal stress}, bending, glass-to-metal seal failure.
+\end{enumerate}
+\end{ibox}
+\begin{takeaway}\faIcon{crosshairs}\enspace Raising the \textbf{internal convective heat transfer} lowers the wall temperature, cuts losses and protects the receiver.\end{takeaway}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Two Levers for Enhancement, One Trade-off}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{ibox}{teal}{\faIcon{wrench}\enspace Passive inserts / geometry}
+Twisted tapes, perforated plates, ribs, corrugations, wavy promoters, foams.\\
+\ico[teal]{plus-circle} swirl, mixing, thinner boundary layer, no external power\\
+\ico[rosered]{minus-circle} higher friction factor and pressure drop
+\end{ibox}
+\begin{ibox}{solar}{\faIcon{atom}\enspace Advanced fluids (nanofluids)}
+Solid nanoparticles dispersed in a base oil.\\
+\ico[teal]{plus-circle} higher thermal conductivity, larger $h$\\
+\ico[rosered]{minus-circle} higher viscosity, pumping power, stability
+\end{ibox}
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+  \draw[line width=1.5pt,navy] (-2.2,0) -- (2.2,0);
+  \fill[navy] (0,-0.05) -- (-0.3,-0.65) -- (0.3,-0.65) -- cycle;
+  \draw[line width=1.5pt,navy,rotate around={-8:(0,0)}] (-2.2,0.0) -- (2.2,0.0);
+  \node[draw=teal,fill=teal!15,rounded corners,font=\scriptsize\bfseries,align=center,minimum width=1.7cm] at (-1.55,0.75) {Heat-transfer\\gain $\uparrow$};
+  \node[draw=rosered,fill=rosered!15,rounded corners,font=\scriptsize\bfseries,align=center,minimum width=1.7cm] at (1.55,0.38) {Pressure-drop\\penalty $\uparrow$};
+\end{tikzpicture}
+\vspace{0.25cm}
+\begin{plainbox}{navy}
+\centering\textbf{Performance Evaluation Criterion}\\[3pt]
+$\displaystyle PEC=\frac{Nu/Nu_s}{\left(f/f_s\right)^{1/3}}$\\[3pt]
+\footnotesize $PEC>1$: thermal gain outweighs the extra pumping cost.
+\end{plainbox}
+\end{columns}
+\vfill
+\begin{takeaway}\faIcon{balance-scale}\enspace A useful enhancement is judged by \textbf{thermal--hydraulic balance}, not by Nusselt number alone.\end{takeaway}
+\end{frame}
+
+% ==================================================================
+\nsec{Literature and Research Gap}{search}{What has been tried, what worked, and what remains open}
+% ==================================================================
+
+\begin{frame}{Passive Enhancement Landscape in PTSC Receivers}
+\renewcommand{\arraystretch}{1.35}
+\footnotesize
+\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.3cm}}
+\rowcolor{navy}\textcolor{white}{\textbf{Technique}} & \textcolor{white}{\textbf{Mechanism}} & \textcolor{white}{\textbf{Limitation}} & \textcolor{white}{\textbf{Studies}}\\
+\textcolor{deep}{\faIcon{sync-alt}\enspace\textbf{Twisted tapes}} & Swirl, longer path, near-wall mixing & $\Delta P$; sensitive to twist \& clearance & [33], [35], [36], [39]\\
+\rowcolor{paper}\textcolor{deep}{\faIcon{braille}\enspace\textbf{Perforated / porous}} & Jetting, local vortices & Blockage, friction & [18], [34]\\
+\textcolor{deep}{\faIcon{wave-square}\enspace\textbf{Ribs, corrugations}} & Boundary-layer interruption & Manufacturing, thermal stress & [32], [38]\\
+\rowcolor{paper}\textcolor{deep}{\faIcon{water}\enspace\textbf{Wavy promoters}} & Local swirl in high-flux zone & Geometry-dependent $\Delta P$ & [37], [40]\\
+\textcolor{deep}{\faIcon{th}\enspace\textbf{Metal foams}} & Large surface area & Large $\Delta P$, fouling & [18], [32]\\
+\end{tabular}
+\vfill
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{plainbox}{teal}\faIcon{check}\enspace Inserts can raise $Nu$ several-fold \dots\end{plainbox}
+\column{0.5\textwidth}
+\begin{plainbox}{rosered}\faIcon{times}\enspace \dots but some exceed $f/f_s>10$ (Nazir et al. [18]).\end{plainbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The Baseline This Work Builds On}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\begin{ibox}{deep}{\faIcon{book}\enspace Mohammed et al. [40]}
+PTSC receiver with \textbf{wavy promoters} + \ce{Fe2O3}-GO / Syltherm hybrid nanofluid at 2.0\%:
+\end{ibox}
+\centering
+\stat{teal}{arrow-up}{+150.4\%}{average Nusselt number}\hspace{0.1cm}
+\stat{solar}{fire}{+18.5\%}{thermal efficiency}\\[0.2cm]
+\stat{deep}{leaf}{$-$48.3\%}{total entropy generation}\hspace{0.1cm}
+\stat{rosered}{tachometer-alt}{+22--39\%}{friction factor}
+\column{0.5\textwidth}
+\begin{ibox}{solar}{\faIcon{exclamation-circle}\enspace What remains open}
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \textbf{One} geometry, \textbf{one} hybrid, \textbf{one} concentration.
+  \item Insert studies report hydraulic penalty in isolation.
+  \item Nanofluid studies test one particle at one or two loadings.
+  \item The trade-off is only \textbf{partially mapped} in either design space.
+\end{itemize}
+\end{ibox}
+\begin{takeaway}\faIcon{route}\enspace This thesis extends [40] along both the \textbf{geometric} and the \textbf{fluid-selection} axes.\end{takeaway}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Research Gaps and How This Thesis Responds}
+\centering
+\begin{tikzpicture}[
+  gap/.style={rounded corners=2mm,fill=rosered!10,draw=rosered,line width=0.6pt,text width=5.1cm,minimum height=1.25cm,font=\small,align=left,inner sep=6pt},
+  ans/.style={rounded corners=2mm,fill=teal!10,draw=teal,line width=0.6pt,text width=5.6cm,minimum height=1.25cm,font=\small,align=left,inner sep=6pt},
+  arr/.style={-{Stealth[length=3mm]},line width=1.4pt,solar}]
+  \node[font=\bfseries,text=rosered] at (-3.1,1.25) {\faIcon{question-circle}\enspace Gap};
+  \node[font=\bfseries,text=teal] at (3.6,1.25) {\faIcon{check-circle}\enspace Response};
+  \foreach \y/\g/\a in {
+     0.35/{\textbf{Geometry:} hollow twisted square promoters (dual passage, twist pitch) never studied systematically}/{3D CFD of a \textbf{central HTSP}; pitch, size and wall thickness varied one at a time},
+    -1.15/{\textbf{Fluid:} hybrid nanofluids far less studied than mono nanofluids and conventional HTFs}/{Three brick-shaped hybrids: \ce{Fe2O3}-GO, \ce{Al2O3}-MWCNT, Ag-MgO, each at 0.5, 1, 2\%},
+    -2.65/{\textbf{Combined:} geometry--fluid interaction not yet systematized}/{Unified evaluation: $Nu$, $f$, PEC, $\eta_{th}$, $\eta_{ex}$, $S_{gen}$, $Be$, $N_s$}}{
+    \node[gap] (g) at (-3.1,\y) {\g};
+    \node[ans] (a) at (3.6,\y) {\a};
+    \draw[arr] (g.east) -- (a.west);}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Aim and Objectives}
+\begin{takeaway}\faIcon{bullseye}\enspace\textbf{Aim:} numerically evaluate whether combining passive enhancement with a nano-enhanced fluid improves the thermal, hydraulic and thermodynamic performance of a PTSC receiver relative to a smooth tube with base oil.\end{takeaway}
+\vspace{0.25cm}
+\begin{columns}[T]
+\column{0.333\textwidth}
+\begin{ibox}[height=4.1cm]{deep}{\faIcon{cube}\enspace Objective 1}
+Develop a \textbf{3D CFD model} of the PTSC absorber with the \textbf{HTSP} and assess its effect on heat transfer and flow.
+\end{ibox}
+\column{0.333\textwidth}
+\begin{ibox}[height=4.1cm]{solar}{\faIcon{sliders-h}\enspace Objective 2}
+Vary \textbf{twist pitch}, \textbf{size ratio}, \textbf{wall thickness} and \textbf{hybrid nanofluid} type and loading\\ ($\varphi=0.5$--$2\%$, $Re=5{,}000$--$30{,}000$, $T_{in}=500$\,K).
+\end{ibox}
+\column{0.333\textwidth}
+\begin{ibox}[height=4.1cm]{teal}{\faIcon{leaf}\enspace Objective 3}
+\textbf{Energetic and exergetic} analysis: $\eta_{th}$, $\eta_{ex}$, entropy generation, Bejan number and entropy generation ratio.
+\end{ibox}
+\end{columns}
+\vfill
+{\footnotesize\textcolor{slate}{\faIcon{info-circle}\enspace Scope: receiver-scale, steady RANS. Excluded: experiments, long-term nanofluid stability, economics, full solar-field simulation.}}
+\end{frame}
+
+% ==================================================================
+\nsec{Methodology}{cogs}{Physical model, governing equations, boundary conditions, mesh and validation}
+% ==================================================================
+
+\begin{frame}{Research Workflow}
+\centering
+\begin{tikzpicture}[
+  b/.style={rounded corners=2mm,minimum width=2.45cm,minimum height=1.35cm,text width=2.3cm,align=center,font=\scriptsize,text=white},
+  a/.style={-{Stealth[length=2.4mm]},line width=1.2pt,slate}]
+  \node[b,fill=deep]   (g) at (0,0)   {\faIcon{drafting-compass}\\\textbf{Geometry}\\Smooth + HTSP};
+  \node[b,fill=deep]   (m) at (3,0)   {\faIcon{border-all}\\\textbf{Mesh}\\grid independence};
+  \node[b,fill=deep]   (s) at (6,0)   {\faIcon{sliders-h}\\\textbf{Setup}\\UDF flux, BCs, solver};
+  \node[b,fill=mint]   (v) at (9,0)   {\faIcon{check-double}\\\textbf{Validation}\\4 stages};
+  \node[b,fill=solar]  (p) at (12,0)  {\faIcon{ruler-combined}\\\textbf{Geometry study}\\$P_t$, $d_{po}/d_{ti}$, $t_p/d_{po}$};
+  \node[b,fill=teal]   (n) at (12,-2.3) {\faIcon{atom}\\\textbf{Nanofluid screen}\\3 hybrids @ 2\%};
+  \node[b,fill=teal]   (c) at (9,-2.3) {\faIcon{vial}\\\textbf{Concentration}\\0.5, 1, 2\%};
+  \node[b,fill=rosered](e) at (6,-2.3) {\faIcon{leaf}\\\textbf{Second law}\\$S_{gen}$, $Be$, $N_s$};
+  \node[b,fill=rosered](t) at (3,-2.3) {\faIcon{thermometer-half}\\\textbf{Efficiency}\\$\eta_{th}$, $\eta_{ex}$};
+  \node[b,fill=navy]   (k) at (0,-2.3) {\faIcon{square-root-alt}\\\textbf{Correlations}\\$h/h_0$, $f/f_0$, $\eta_{th}$};
+  \draw[a] (g)--(m); \draw[a] (m)--(s); \draw[a] (s)--(v); \draw[a] (v)--(p);
+  \draw[a] (p)--(n); \draw[a] (n)--(c); \draw[a] (c)--(e); \draw[a] (e)--(t); \draw[a] (t)--(k);
+\end{tikzpicture}
+\vfill
+\begin{takeaway}\faIcon{filter}\enspace One factor at a time: every stage keeps the \textbf{best level by mean PEC} and passes it forward, so each decision rests on thermal--hydraulic balance.\end{takeaway}
+\end{frame}
+
+\begin{frame}{Physical Model: Central Hollow Twisted Square Promoter}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\centering\includegraphics[width=0.92\linewidth]{htsp_schematic}
+\begin{plainbox}{teal}\scriptsize\faIcon{code-branch}\enspace \textbf{Dual passage:} annulus (tube wall $\leftrightarrow$ promoter) + hollow core $\Rightarrow$ swirl that a solid or wavy insert cannot produce.\end{plainbox}
+\column{0.5\textwidth}
+\renewcommand{\arraystretch}{1.12}
+{\footnotesize
+\begin{tabular}{@{}l r@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value}\\
+\midrule
+Absorber inner / outer diameter & 66 / 70 mm\\
+Promoter outer side, $d_{po}$ & 25 mm\\
+Promoter wall / hollow side & 2 / 21 mm\\
+Twist pitch, $P_t$ & 200, 300, 400 mm\\
+Size ratio, $d_{po}/d_{ti}$ & 0.15, 0.20, 0.25\\
+Wall ratio, $t_p/d_{po}$ & 0.05, 0.10, 0.15\\
+Material & Stainless steel\\
+\bottomrule
+\end{tabular}}
+\vspace{0.15cm}
+\begin{plainbox}{deep}
+\footnotesize\centering Twist angle\enspace $\theta(z)=\dfrac{2\pi z}{P_t}$\\[3pt]
+$\begin{bmatrix}x\\ y\end{bmatrix}=\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}\begin{bmatrix}x_0\\ y_0\end{bmatrix}$
+\end{plainbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Governing Equations and Physical Models}
+\begin{columns}[T]
+\column{0.62\textwidth}
+\begin{ibox}{deep}{\faIcon{equals}\enspace Steady RANS (finite volume)}
+\scriptsize
+\textbf{Mass:}\quad $\nabla\cdot(\rho\mathbf{u})=0$\\[5pt]
+\textbf{Momentum:}\quad $\nabla\!\cdot\!(\rho\mathbf{u}\mathbf{u})=-\nabla P+\nabla\!\cdot\![\mu(\nabla\mathbf{u}+\nabla\mathbf{u}^{T})-\rho\overline{\mathbf{u}'\mathbf{u}'}]$\\[5pt]
+\textbf{Energy:}\quad $\nabla\cdot(\rho\mathbf{u}C_pT)=\nabla\cdot\Big[\Big(k_f+\dfrac{\mu_tC_p}{\sigma_{h,t}}\Big)\nabla T\Big]+\Phi$
+\end{ibox}
+\begin{ibox}{teal}{\faIcon{wind}\enspace Turbulence: realizable $k$--$\varepsilon$}
+\footnotesize Boussinesq closure, $\mu_t=\rho C_\mu k^2/\varepsilon$; enhanced wall treatment with $y^+\approx1$.
+\end{ibox}
+\column{0.38\textwidth}
+\begin{ibox}{solar}{\faIcon{sun}\enspace Radiation: DO model}
+\scriptsize Absorber--promoter radiation exchange at high wall temperature.
+\end{ibox}
+\begin{ibox}{slate}{\faIcon{list-ul}\enspace Key assumptions}
+\scriptsize
+\begin{itemize}\setlength\itemsep{0pt}
+  \item 3D, steady, turbulent, incompressible
+  \item Single-phase homogeneous nanofluid, no particle slip
+  \item No agglomeration or sedimentation
+  \item Receiver only: solar input as wall flux
+\end{itemize}
+\end{ibox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Optical Model: Non-Uniform Solar Heat Flux}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{lcr}
+\centering{\scriptsize Local concentration ratio, $LCR=q(\theta)/DNI$}
+\column{0.5\textwidth}
+\begin{ibox}{solar}{\faIcon{sun}\enspace Flux boundary condition (UDF)}
+\footnotesize
+Monte Carlo ray-tracing based profile, Mwesigye et al. [34]:\\[2pt]
+$q(\theta)=a_0+a_1\cos\omega\theta+b_1\sin\omega\theta+a_2\cos2\omega\theta+b_2\sin2\omega\theta$\\[2pt]
+Three $\theta$ ranges, mirrored about the vertical plane; $DNI=1000$\,W/m$^2$.
+\end{ibox}
+\centering\includegraphics[width=0.85\linewidth]{wall_temp}\\
+{\scriptsize Resulting smooth-tube wall temperature, $Re=5{,}000$ (546--939 K)}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Boundary Conditions and Solver Settings}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{ibox}{deep}{\faIcon{sign-in-alt}\enspace Boundary conditions}
+\renewcommand{\arraystretch}{1.05}\footnotesize
+\begin{tabular}{@{}>{\bfseries}p{2.3cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+Inlet & Velocity from $Re$; $T_{in}=500$ K\\
+Outlet & Pressure outlet\\
+Lower absorber & Non-uniform flux (optical model)\\
+Upper absorber & Uniform flux\\
+Walls & No-slip; steel, $k=25$ W/m\,K\\
+Ambient & $T_{amb}=300$ K\\
+$Re$ range & 5{,}000 -- 30{,}000\\
+\end{tabular}
+\end{ibox}
+\column{0.5\textwidth}
+\begin{ibox}{teal}{\faIcon{cogs}\enspace ANSYS Fluent settings}
+\renewcommand{\arraystretch}{1.05}\footnotesize
+\begin{tabular}{@{}>{\bfseries}p{2.5cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+Solver & Pressure-based, steady\\
+Coupling & SIMPLE\\
+Pressure & PRESTO!\\
+Discretization & Second-order upwind\\
+Radiation & Discrete ordinates\\
+Wall treatment & Enhanced\\
+Residuals & $10^{-6}$ continuity, $10^{-8}$ others\\
+\end{tabular}
+\end{ibox}
+\end{columns}
+\vfill
+\begin{takeaway}\faIcon{tools}\enspace Workflow: Design Modeler $\rightarrow$ tetrahedral mesh with inflation layers $\rightarrow$ Fluent (UDF flux) $\rightarrow$ post-processing.\end{takeaway}
+\end{frame}
+
+\begin{frame}{Working Fluid and Hybrid Nanofluid Property Models}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{ibox}{solar}{\faIcon{flask}\enspace Mixture rules (brick-shaped, 50 nm)}
+\footnotesize
+$\rho_{hnf}=(1-\varphi_p)\rho_{bf}+\varphi_{p1}\rho_{p1}+\varphi_{p2}\rho_{p2}$\\[3pt]
+$(C_p)_{hnf}=\dfrac{(1-\varphi_p)\rho_{bf}C_{p,bf}+\sum\varphi_{pi}\rho_{pi}C_{pi}}{\rho_{hnf}}$\\[3pt]
+$k_{hnf}=k_{bf}(1+C_k\varphi)$,\quad $C_k=3.37$\\[3pt]
+$\mu_{hnf}=\mu_{bf}(1+a\varphi+b\varphi^2)$,\quad $a=1.9,\ b=471.4$\\[2pt]
+{\scriptsize Shape-dependent model of Timofeeva et al. [70]; Syltherm 800 properties are 4th-order polynomials in $T$.}
+\end{ibox}
+\column{0.5\textwidth}
+\renewcommand{\arraystretch}{1.1}
+{\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Material} & $\boldsymbol{\rho}$ & $\boldsymbol{k}$ & $\boldsymbol{C_p}$\\
+& kg/m$^3$ & W/m\,K & J/kg\,K\\
+\midrule
+Syltherm 800 & 747.2 & 0.0961 & 1962\\
+\ce{Fe2O3} & 5180 & 6.9 & 670\\
+Graphene oxide & 1800 & 5000 & 717\\
+\ce{Al2O3} & 3970 & 40 & 765\\
+MWCNT & 2100 & 3000 & 796\\
+Ag & 10500 & 429 & 235\\
+MgO & 3580 & 45 & 955\\
+\bottomrule
+\end{tabular}}
+\begin{plainbox}{rosered}\scriptsize\faIcon{exclamation-triangle}\enspace Because $C_k$, $a$, $b$ depend on \textbf{shape only}, $k_{hnf}$ and $\mu_{hnf}$ are identical for all three hybrids at a given $\varphi$: differences come from $\rho$ and $C_p$.\end{plainbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Performance Indicators}
+\begin{columns}[T]
+\column{0.333\textwidth}
+\begin{ibox}[height=4.7cm]{deep}{\faIcon{tint}\enspace Thermal--hydraulic}
+\footnotesize
+$Re=\dfrac{\rho u_m d_{ri}}{\mu}$\\[3pt]
+$h=\dfrac{q''}{T_{ri}-T_b}$,\quad $Nu=\dfrac{h\,d_{ri}}{k_f}$\\[3pt]
+$f=\dfrac{2\tau_w}{\rho u_m^2}$,\quad $\Delta P=f\dfrac{L}{d_{ri}}\dfrac{\rho u_m^2}{2}$\\[3pt]
+$PEC=\dfrac{Nu_w/Nu_o}{(f_w/f_o)^{1/3}}$
+\end{ibox}
+\column{0.333\textwidth}
+\begin{ibox}[height=4.7cm]{solar}{\faIcon{fire}\enspace First law}
+\footnotesize
+$\dot Q_u=\dot m C_p(T_{out}-T_{in})$\\[3pt]
+$\eta_{th}=\dfrac{\dot Q_u-Q_{loss}-P_p/\eta_{el}}{A_aI_b}$\\[3pt]
+$Q_{loss}=A_o[h_r(T_{wo}-T_{sky})$\\$\qquad\ +h_v(T_{wo}-T_{amb})]$\\[2pt]
+{\scriptsize $\eta_{el}=0.3$, $\varepsilon=0.095$, $V_w=2$ m/s}
+\end{ibox}
+\column{0.333\textwidth}
+\begin{ibox}[height=4.7cm]{teal}{\faIcon{leaf}\enspace Second law}
+\footnotesize
+$S_{gen}^T=S_{gen}^F+S_{gen}^H$\\[3pt]
+$Be=S_{gen}^H/S_{gen}^T$\\[3pt]
+$N_s=(S_{gen}^T)_w/(S_{gen}^T)_o$\\[3pt]
+$\eta_{ex}=\dfrac{\dot E_{u}}{\dot E_{sun}}$\\[3pt]
+{\tiny $\dot E_u=\dot mC_p\big[\Delta T-T_{amb}\ln\tfrac{T_{out}}{T_{in}}\big]$\\[3pt]
+$\dot E_{sun}=A_aI_b\big[1+\tfrac13\theta^4-\tfrac43\theta\big]$,\\ $\theta=T_{amb}/T_s$ (Petela)}
+\end{ibox}
+\end{columns}
+\vfill
+{\footnotesize\textcolor{slate}{\faIcon{info-circle}\enspace $Q_{loss}$ is added because the receiver-only domain has no glass envelope; without it, $\eta_{th}$ sits at an unrealistic 80.5--81.1\%.}}
+\end{frame}
+
+\begin{frame}{Mesh and Grid Independence}
+\begin{columns}[c]
+\column{0.47\textwidth}
+\includegraphics[width=\linewidth]{mesh}
+\column{0.53\textwidth}
+\renewcommand{\arraystretch}{1.08}
+{\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\textbf{Elements} & $\boldsymbol{Nu}$ & $\boldsymbol{\Delta P}$ (Pa) & $\boldsymbol{\Delta Nu}$\\
+\midrule
+402{,}733 & 178.57 & 113.53 & --\\
+1{,}766{,}225 & 196.36 & 117.21 & 9.05\%\\
+2{,}464{,}558 & 192.19 & 118.72 & 2.75\%\\
+\rowcolor{teal!15}\textbf{4{,}392{,}771} & \textbf{197.48} & \textbf{118.10} & \textbf{0.56\%}\\
+\bottomrule
+\end{tabular}}
+\vspace{0.2cm}
+\begin{minipage}[c]{0.62\linewidth}
+\begin{itemize}\setlength\itemsep{2pt}\footnotesize
+  \item Changes below the \textbf{1\% criterion} $\Rightarrow$ Mesh 4 adopted (1.70 M nodes).
+  \item Inflation layers on tube wall and promoter.
+  \item $y^+=0.014$--$0.074$ on the promoter: viscous sublayer resolved.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}\includegraphics[width=\linewidth]{yplus}\end{minipage}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Model Validation: Four Independent Checks}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{ibox}{mint}{\faIcon{check}\enspace 1. Correlations (smooth tube)}
+\centering\includegraphics[height=2.15cm]{val_nu_f}\\
+\scriptsize Gnielinski $Nu$: max 9.04\%, avg 7.00\% \enspace|\enspace Petukhov $f$: max 5.18\%, avg 1.96\%
+\end{ibox}
+\begin{ibox}{mint}{\faIcon{check}\enspace 3. Heat loss, Mwesigye et al. [73]}
+\scriptsize Same increasing trend and order of magnitude with $T_{ro}-T_{amb}$.
+\end{ibox}
+\column{0.5\textwidth}
+\begin{ibox}{mint}{\faIcon{check}\enspace 2. Experiment: LS-2, Dudley et al. [71]}
+\centering\includegraphics[height=1.85cm]{val_dudley}\\
+\scriptsize $\Delta T$: max 9.16\%, avg 7.20\% \enspace|\enspace $\eta_{th}$: max 5.18\%, avg 1.82\%
+\end{ibox}
+\begin{ibox}{mint}{\faIcon{check}\enspace 4. Wavy tube, Sheikholeslami et al. [74]}
+\scriptsize Trends match; 23.6\% ($f$), 30.4\% ($h$) gaps from different geometry and fluid.
+\end{ibox}
+\end{columns}
+\end{frame}
+
+% ==================================================================
+\nsec{Results and Discussion}{chart-line}{Geometry first, then the working fluid, then the second law}
+% ==================================================================
+
+\begin{frame}{Optimization Path at a Glance}
+\centering
+\begin{tikzpicture}[
+  st/.style={rounded corners=2mm,minimum height=2.0cm,text width=2.45cm,align=center,font=\scriptsize,text=white,inner sep=4pt},
+  a/.style={-{Stealth[length=3mm]},line width=1.6pt,solar}]
+  \node[st,fill=deep] (a) at (0,0) {\faIcon{sync-alt}\\[2pt]\textbf{Twist pitch}\\200 / 300 / 400 mm\\[2pt]\textcolor{sun}{\textbf{$\Rightarrow$ 200 mm}}};
+  \node[st,fill=deep] (b) at (3.15,0) {\faIcon{expand-arrows-alt}\\[2pt]\textbf{Size ratio}\\0.15 / 0.20 / 0.25\\[2pt]\textcolor{sun}{\textbf{$\Rightarrow$ 0.25}}};
+  \node[st,fill=deep] (c) at (6.3,0) {\faIcon{square}\\[2pt]\textbf{Wall ratio}\\0.05 / 0.10 / 0.15\\[2pt]\textcolor{sun}{\textbf{$\Rightarrow$ 0.10}}};
+  \node[st,fill=teal] (d) at (9.45,0) {\faIcon{atom}\\[2pt]\textbf{Hybrid type}\\\ce{Fe2O3}-GO / \ce{Al2O3}-MWCNT / Ag-MgO\\[2pt]\textcolor{sun}{\textbf{$\Rightarrow$ Ag-MgO}}};
+  \node[st,fill=teal] (e) at (12.6,0) {\faIcon{vial}\\[2pt]\textbf{Loading}\\0.5 / 1 / 2\%\\[2pt]\textcolor{sun}{\textbf{$\Rightarrow$ 1\%}}};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[a] (\x.east)--(\y.west);}
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror},line width=1pt,deep] ([yshift=-0.2cm]a.south west) -- ([yshift=-0.2cm]c.south east) node[midway,below=8pt,font=\small\bfseries,text=deep] {Improved geometry (Syltherm 800)};
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror},line width=1pt,teal] ([yshift=-0.2cm]d.south west) -- ([yshift=-0.2cm]e.south east) node[midway,below=8pt,font=\small\bfseries,text=teal] {Working fluid};
+\end{tikzpicture}
+\vspace{0.35cm}
+\begin{takeaway}\faIcon{trophy}\enspace Final configuration: \textbf{$P_t=200$ mm, $d_{po}/d_{ti}=0.25$, $t_p/d_{po}=0.10$} with \textbf{Ag-MgO / Syltherm 800 at $\varphi=1\%$}, compared against the smooth tube on a second-law basis.\end{takeaway}
+\end{frame}
+
+\begin{frame}{Effect of Twist Pitch: Thermal--Hydraulic Response}
+\centering\includegraphics[width=0.98\linewidth]{pitch_charts}\\[-1pt]
+{\scriptsize (a) $f/f_0$ \hspace{3.6cm} (b) $Nu/Nu_0$ \hspace{3.6cm} (c) PEC}
+\vspace{0.15cm}
+\begin{columns}[T]
+\column{0.33\textwidth}\begin{plainbox}{rosered}\scriptsize\faIcon{arrow-up}\enspace Tighter twist $\Rightarrow$ highest $f/f_0$ at every $Re$; minimum near $Re=15{,}000$.\end{plainbox}
+\column{0.33\textwidth}\begin{plainbox}{teal}\scriptsize\faIcon{fire}\enspace $Nu/Nu_0$: 1.28 at $Re=5{,}000$ $\rightarrow$ $\approx$1.10 beyond 15{,}000; 200 mm always highest.\end{plainbox}
+\column{0.33\textwidth}\begin{plainbox}{solar}\scriptsize\faIcon{balance-scale}\enspace PEC 1.27 $\rightarrow$ 1.12; spread only 0.02--0.25\%. 200 mm best mean PEC.\end{plainbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Effect of Twist Pitch: Why 200 mm? The Flow Field}
+\begin{columns}[c]
+\column{0.42\textwidth}
+\centering\includegraphics[height=0.74\textheight]{pitch_contours}\\
+{\scriptsize Smooth \,|\, 200 \,|\, 300 \,|\, 400 mm \enspace ($Re=5{,}000$, $x=1.5$ m)}
+\column{0.3\textwidth}
+\centering\includegraphics[height=0.76\textheight]{pitch_vectors}
+\column{0.28\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}\scriptsize
+  \item \textbf{TKE:} at 200 mm, extra near-wall patches; longer pitches decay smoothly.
+  \item \textbf{Velocity magnitude} looks alike: dominated by the axial flow.
+  \item \textbf{Temperature} fixed by the imposed flux.
+\end{itemize}
+\begin{plainbox}{deep}\scriptsize\faIcon{eye}\enspace \textbf{Secondary vectors} (middle) isolate the swirl: 200 mm gives the strongest, most organized vortex pair; 300 and 400 mm are weaker and alike.\end{plainbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Effect of Promoter Size Ratio}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\centering\includegraphics[height=0.76\textheight]{size_charts}
+\column{0.5\textwidth}
+\centering\includegraphics[width=0.72\linewidth]{size_schem}\par\raggedright
+\begin{itemize}\setlength\itemsep{1pt}\footnotesize
+  \item Larger promoter $\Rightarrow$ narrower annulus, faster near-wall flow.
+  \item $d_{po}/d_{ti}=0.25$ gives the highest $f/f_0$ (1.01--1.06) \textbf{and} the highest $Nu/Nu_0$.
+  \item Heat-transfer gain outweighs the friction penalty.
+\end{itemize}
+\begin{tikzpicture}
+\begin{axis}[width=6.0cm,height=2.6cm,xbar,bar width=7pt,xmin=1.12,xmax=1.18,
+  symbolic y coords={0.15,0.20,0.25},ytick=data,yticklabel style={font=\tiny},
+  xticklabel style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=2},
+  nodes near coords,nodes near coords style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=3},
+  title={\scriptsize Mean PEC vs.\ $d_{po}/d_{ti}$},title style={yshift=-4pt},axis lines*=left,enlarge y limits=0.3]
+\addplot[fill=solar,draw=none] coordinates {(1.138,0.15) (1.154,0.20) (1.169,0.25)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Promoter Size: Corner Vortices Become Symmetric}
+\begin{columns}[c]
+\column{0.58\textwidth}
+\centering\includegraphics[height=0.68\textheight]{size_contours}
+\\{\scriptsize Smooth \,|\, 0.15 \,|\, 0.20 \,|\, 0.25}
+\column{0.42\textwidth}
+\begin{ibox}{deep}{\faIcon{wind}\enspace TKE}
+\scriptsize 0.15, 0.20: one compact patch at a single corner.\\
+\textbf{0.25: four symmetric lobes}, one per corner. Peak TKE nearly equal (1.50--1.54$\times10^{-4}$ m$^2$/s$^2$): the gain is in \textbf{distribution}, not peak.
+\end{ibox}
+\begin{ibox}{teal}{\faIcon{tachometer-alt}\enspace Velocity}
+\scriptsize Annular gap narrows; the hollow core carries the fastest fluid and sharpens as size grows.
+\end{ibox}
+\begin{takeaway}\scriptsize\faIcon{arrow-right}\enspace 0.25 carried forward: the strongest geometric factor.\end{takeaway}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Effect of Promoter Wall Thickness}
+\begin{columns}[c]
+\column{0.6\textwidth}
+\includegraphics[width=\linewidth]{thick_charts}
+{\scriptsize\hspace{0.6cm}(a) $f/f_0$ \hspace{2.2cm} (b) $Nu/Nu_0$ \hspace{2.1cm} (c) PEC}
+\vspace{0.2cm}
+\begin{plainbox}{slate}\scriptsize\faIcon{random}\enspace Curves cross and stay close: thickness resizes only the \textbf{hollow core}, a secondary path, not the main annulus.\end{plainbox}
+\column{0.4\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=6.0cm,height=3.2cm,xbar,bar width=7pt,xmin=1.13,xmax=1.17,
+  symbolic y coords={0.05,0.10,0.15},ytick=data,yticklabel style={font=\tiny},
+  xticklabel style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=2},
+  nodes near coords,nodes near coords style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=3},
+  title={\scriptsize Mean PEC vs.\ $t_p/d_{po}$},title style={yshift=-4pt},axis lines*=left,enlarge y limits=0.3]
+\addplot[fill=teal,draw=none] coordinates {(1.154,0.05) (1.161,0.10) (1.143,0.15)};
+\end{axis}
+\end{tikzpicture}
+\begin{ibox}{deep}{\faIcon{code-branch}\enspace Core mass-flow fraction}
+\centering\footnotesize
+\begin{tabular}{ccc}
+0.05 & 0.10 & 0.15\\\midrule
+6.55\% & 5.25\% & 4.07\%
+\end{tabular}\\[2pt]
+\scriptsize Core carries the fastest fluid; thicker wall shrinks it.
+\end{ibox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Wall Thickness: Wall Shear and Core Flow}
+\begin{columns}[c]
+\column{0.37\textwidth}
+\includegraphics[width=\linewidth]{wss}
+\column{0.28\textwidth}
+\includegraphics[width=\linewidth]{core_vectors}
+\column{0.35\textwidth}
+\begin{ibox}{rosered}{\faIcon{compress-arrows-alt}\enspace Peak wall shear stress}
+\centering\footnotesize
+\begin{tabular}{ccc}
+0.05 & \textbf{0.10} & 0.15\\\midrule
+0.47 Pa & \textbf{0.35 Pa} & 0.36 Pa
+\end{tabular}\\[2pt]
+\raggedright\scriptsize Lowest at 0.10, consistent with its friction ranking.
+\end{ibox}
+\begin{ibox}{teal}{\faIcon{bolt}\enspace TKE peak}
+\scriptsize Reaches its maximum of all geometries, $1.76\times10^{-4}$ m$^2$/s$^2$, at 0.15 where the core is narrowest.
+\end{ibox}
+\begin{takeaway}\scriptsize\faIcon{arrow-right}\enspace $t_p/d_{po}=0.10$ selected; the \textbf{weakest} of the three geometric factors.\end{takeaway}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Hybrid Nanofluid Screening ($\varphi=2\%$)}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\centering\includegraphics[height=0.8\textheight]{nf_screen}
+\column{0.45\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}\small
+  \item $f/f_0$ curves cross: identical viscosity, no hydraulic advantage.
+  \item $h$: $\approx$155--160 W/m$^2$K at $Re=5{,}000$ to 535--580 at 30{,}000.
+  \item Ag-MgO highest $h/h_0$ (peak $\approx$1.40).
+\end{itemize}
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=3.2cm,xbar,bar width=7pt,xmin=1.15,xmax=1.29,
+  symbolic y coords={Fe2O3-GO,Al2O3-MWCNT,Ag-MgO},ytick=data,yticklabel style={font=\tiny},
+  xticklabel style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=2},
+  nodes near coords,nodes near coords style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=3},
+  title={\scriptsize Mean PEC$(h)$},title style={yshift=-4pt},axis lines*=left,enlarge y limits=0.3]
+\addplot[fill=teal,draw=none] coordinates {(1.193,Fe2O3-GO) (1.201,Al2O3-MWCNT) (1.262,Ag-MgO)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why Ag-MgO Wins: $\rho$ and $C_p$, Not Conductivity}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\centering
+\begin{tikzpicture}[
+  bx/.style={rounded corners=2mm,text width=4.6cm,align=center,font=\footnotesize,inner sep=5pt},
+  a/.style={-{Stealth[length=2.5mm]},line width=1.2pt,slate}]
+  \node[bx,fill=slate!12,draw=slate] (t) at (0,0) {Timofeeva model: $C_k$, $a$, $b$ depend on \textbf{particle shape}};
+  \node[bx,fill=slate!12,draw=slate] (s) at (0,-1.35) {All three hybrids are \textbf{brick-shaped}};
+  \node[bx,fill=deep,text=white] (e) at (0,-2.7) {Same $k_{hnf}$ and $\mu_{hnf}$ for all three at $\varphi=2\%$};
+  \node[bx,fill=solar,text=white] (r) at (0,-4.05) {Differences come only from $\rho$ and $C_p$};
+  \draw[a] (t)--(s); \draw[a] (s)--(e); \draw[a] (e)--(r);
+\end{tikzpicture}
+\column{0.48\textwidth}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Hybrid} & $\boldsymbol\rho$ (kg/m$^3$) & $\boldsymbol{C_p}$ (J/kg\,K)\\
+\midrule
+\rowcolor{teal!15}Ag-MgO & \textbf{873} & \textbf{1713}\\
+\ce{Al2O3}-MWCNT & $\approx$793--802 & $\approx$1851--1871\\
+\ce{Fe2O3}-GO & $\approx$793--802 & $\approx$1851--1871\\
+\bottomrule
+\end{tabular}}
+\vspace{0.3cm}
+\begin{plainbox}{deep}\scriptsize\faIcon{book-open}\enspace \ce{Fe2O3}-GO won in the wavy-promoter study [40] and remains competitive here; it is simply not the best of this three-hybrid set.\end{plainbox}
+\begin{takeaway}\scriptsize\faIcon{arrow-right}\enspace Ag-MgO carried to the concentration study.\end{takeaway}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Effect of Ag-MgO Concentration}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\centering\includegraphics[height=0.8\textheight]{conc_charts}
+\column{0.45\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}\small
+  \item \textbf{Low $Re$:} 2\% best ($h/h_0=1.40$, PEC 1.39 at $Re=5{,}000$).
+  \item \textbf{High $Re$:} ranking reverses; 0.5\% and 1\% reach $h\approx805$ W/m$^2$K and $h/h_0\approx1.73$, while 2\% plateaus ($\approx$1.25).
+  \item Heavier loading raises viscosity faster than conductivity: \textbf{1\%} balances both.
+\end{itemize}
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=3.1cm,xbar,bar width=7pt,xmin=1.2,xmax=1.37,
+  symbolic y coords={0.5\%,1\%,2\%},ytick=data,yticklabel style={font=\tiny},
+  xticklabel style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=2},
+  nodes near coords,nodes near coords style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=2},
+  title={\scriptsize Mean PEC$(h)$ vs.\ $\varphi$},title style={yshift=-4pt},axis lines*=left,enlarge y limits=0.3]
+\addplot[fill=solar,draw=none] coordinates {(1.29,0.5\%) (1.33,1\%) (1.26,2\%)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Second-Law Assessment: Entropy Generation}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\centering\includegraphics[height=0.77\textheight]{entropy}
+\column{0.5\textwidth}
+\centering
+\stat{deep}{leaf}{$-$4.4\%}{mean $S_{gen}$ change,\\geometry only}\hspace{0.1cm}
+\stat{teal}{leaf}{$-$15.4\%}{mean $S_{gen}$ change,\\geometry + Ag-MgO}\\[0.2cm]
+\stat{solar}{arrow-down}{0.653}{$N_s$ at $Re=30{,}000$\\($-$34.7\% vs.\ smooth)}\hspace{0.1cm}
+\stat{rosered}{fire}{0.9999+}{Bejan number: heat\\transfer dominates}
+\vspace{0.2cm}
+\raggedright
+\begin{itemize}\setlength\itemsep{1pt}\scriptsize
+  \item Smooth tube: 17.02 $\rightarrow$ 4.47 W/K; improved + Ag-MgO: 2.92 W/K at $Re=30{,}000$.
+  \item Gap \textbf{widens} with $Re$: geometry (flow restructuring) and nanofluid (conductivity) act through complementary mechanisms.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Thermal and Exergetic Efficiency}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\centering\includegraphics[height=0.46\textheight]{eta_th}
+\begin{plainbox}{solar}\scriptsize
+\begin{tabular}{@{}lcc@{}}
+ & $Re=5{,}000$ & $Re=30{,}000$\\\midrule
+Smooth & 52.7\% & 68.0\%\\
+Improved & 57.2\% & 68.4\%\\
+\textbf{Improved + Ag-MgO} & \textbf{57.7\%} & \textbf{69.7\%}\\
+\end{tabular}
+\end{plainbox}
+\column{0.5\textwidth}
+\centering\includegraphics[height=0.46\textheight]{eta_ex}
+\begin{itemize}\setlength\itemsep{1pt}\scriptsize
+  \item $\eta_{th}$ rises with $Re$ as the wall cools (829 K $\rightarrow$ 580 K, smooth tube), shrinking $Q_{loss}$.
+  \item 53--70\% sits within published PTSC ranges (61--63\% [40]; 65.7--73.0\% [36]).
+  \item $\eta_{ex}$ falls with $Re$ (36.4 $\rightarrow$ 35.1\% smooth): lower-grade heat as $\Delta T$ shrinks from 37.9 to 6.4 K.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Proposed Design Correlations}
+\begin{ibox}{deep}{\faIcon{square-root-alt}\enspace Improved receiver: $P_t=200$ mm, $d_{po}/d_{ti}=0.25$, $t_p/d_{po}=0.10$ \quad ($Re^*=Re/10{,}000$, $\varphi$ in \%)}
+\footnotesize
+\[\frac{h}{h_0}=1.234-0.501\,Re^*+0.204\,Re^{*2}+0.595\,\varphi-0.157\,\varphi^2-0.123\,Re^*\varphi\]
+\[\frac{f}{f_0}=1.020-0.030\,Re^*-0.025\,Re^{*2}+0.227\,\varphi-0.124\,\varphi^2+0.049\,Re^*\varphi\]
+\[\eta_{th}\,(\%)=2.775+6.528\,\ln(Re)\qquad(\text{Ag-MgO},\ \varphi=1\%)\]
+\end{ibox}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& $\boldsymbol{R^2}$ & \textbf{Max dev.} & \textbf{Avg dev.}\\
+\midrule
+$h/h_0$ & 0.81 & 11.1\% & 5.0\%\\
+$f/f_0$ & 0.66 & 9.0\% & 4.1\%\\
+$\eta_{th}$ & 0.981 & 1.3\% & --\\
+\bottomrule
+\end{tabular}}
+\column{0.58\textwidth}
+\begin{plainbox}{slate}\scriptsize\faIcon{ruler}\enspace Valid for $5{,}000\le Re\le30{,}000$, $0.5\le\varphi\le2\%$, $T_{in}=500$ K. Modest $R^2$ for $h/h_0$, $f/f_0$ reflects only three loadings; $\eta_{th}$ is predicted very accurately.\end{plainbox}
+\end{columns}
+\end{frame}
+
+% ==================================================================
+\nsec{Conclusions}{flag-checkered}{What was found, what is recommended, and what comes next}
+% ==================================================================
+
+\begin{frame}{Key Findings}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{ibox}{deep}{\faIcon{ruler-combined}\enspace Geometry}
+\begin{itemize}\setlength\itemsep{1pt}\footnotesize
+  \item \textbf{Size ratio} strongest: 0.25 $\Rightarrow$ mean PEC \textbf{1.169}.
+  \item \textbf{Wall thickness} weakest: 0.10 $\Rightarrow$ 1.161.
+  \item \textbf{Twist pitch}: spread only 0.02--0.25\%; 200 mm gives strongest swirl.
+\end{itemize}
+\end{ibox}
+\begin{ibox}{teal}{\faIcon{atom}\enspace Working fluid}
+\begin{itemize}\setlength\itemsep{1pt}\footnotesize
+  \item Ag-MgO best hybrid: mean PEC$(h)$ \textbf{1.262}, driven by $\rho$ and $C_p$.
+  \item $\varphi=1\%$ best loading: mean PEC$(h)$ \textbf{1.33}.
+\end{itemize}
+\end{ibox}
+\column{0.5\textwidth}
+\begin{ibox}{solar}{\faIcon{leaf}\enspace Second law \& efficiency}
+\begin{itemize}\setlength\itemsep{1pt}\footnotesize
+  \item $S_{gen}$: $-$3 to $-$14\% (geometry), up to \textbf{$-$34.7\%} with Ag-MgO.
+  \item $Be>0.9999$: heat-transfer irreversibility dominates.
+  \item $\eta_{th}$: 52.7--68.0\% (smooth) $\rightarrow$ \textbf{57.7--69.7\%}.
+\end{itemize}
+\end{ibox}
+\begin{takeaway}\footnotesize\faIcon{lightbulb}\enspace The geometry gives a \textbf{modest, consistent} gain; the hybrid nanofluid adds a \textbf{substantially larger} one once combined.\end{takeaway}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Recommended Receiver Configuration}
+\centering
+\begin{tikzpicture}
+  \node[rounded corners=3mm,fill=navy,minimum width=13.6cm,minimum height=3.7cm] (card) {};
+  \node[text=sun,font=\bfseries] at ([yshift=-0.4cm]card.north) {\faIcon{award}\enspace RECOMMENDED DESIGN};
+  \foreach \x/\ic/\v/\l in {-5.1/sync-alt/{200 mm}/{Twist pitch $P_t$},-1.7/expand-arrows-alt/{0.25}/{Size ratio $d_{po}/d_{ti}$},1.7/square/{0.10}/{Wall ratio $t_p/d_{po}$},5.1/atom/{Ag-MgO @ 1\%}/{in Syltherm 800}}{
+    \node[rounded corners=2mm,fill=white,minimum width=3.0cm,minimum height=2.15cm] (c) at (\x,-0.3) {};
+    \node[text=solar,font=\large] at ([yshift=-0.4cm]c.north) {\faIcon{\ic}};
+    \node[text=navy,font=\bfseries\normalsize] at ([yshift=-0.02cm]c.center) {\v};
+    \node[text=slate,font=\scriptsize] at ([yshift=0.35cm]c.south) {\l};}
+\end{tikzpicture}
+\vspace{0.2cm}
+
+\begin{columns}[T]
+\column{0.33\textwidth}\centering\stat{teal}{thermometer-half}{69.7\%}{$\eta_{th}$ at $Re=30{,}000$\\(68.0\% smooth)}
+\column{0.33\textwidth}\centering\stat{deep}{leaf}{$-$34.7\%}{entropy generation\\at $Re=30{,}000$}
+\column{0.33\textwidth}\centering\stat{solar}{balance-scale}{1.33}{mean PEC$(h)$\\over $Re$ range}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Contributions and Limitations}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{ibox}{mint}{\faIcon{star}\enspace Contributions}
+\begin{itemize}\setlength\itemsep{2pt}\footnotesize
+  \item First systematic study of a \textbf{central hollow twisted square promoter} in a PTSC receiver.
+  \item Physical explanation through TKE, swirl vectors, wall shear and \textbf{core/annulus flow split}.
+  \item Screening of \textbf{three hybrid nanofluids $\times$ three loadings} on the improved geometry.
+  \item Joint first- and second-law assessment with \textbf{heat-loss-corrected} $\eta_{th}$.
+  \item Design correlations for $h/h_0$, $f/f_0$ and $\eta_{th}$.
+\end{itemize}
+\end{ibox}
+\column{0.5\textwidth}
+\begin{ibox}{rosered}{\faIcon{exclamation-triangle}\enspace Limitations}
+\begin{itemize}\setlength\itemsep{2pt}\footnotesize
+  \item Numerical only; no experimental prototype.
+  \item Single-phase, shape-only property model: hybrids share $k$ and $\mu$.
+  \item Steady state, fixed $T_{in}=500$ K.
+  \item Receiver-only domain; heat loss added analytically.
+  \item One-factor-at-a-time optimization may miss interactions.
+\end{itemize}
+\end{ibox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Recommendations for Future Work}
+\centering
+\begin{tikzpicture}
+  \foreach \x/\y/\c/\i/\t/\d in {
+    0/0/deep/flask/Experimental validation/{Build and test the HTSP + Ag-MgO receiver: $\Delta P$, $\eta_{th}$, entropy behavior.},
+    4.6/0/solar/project-diagram/Wider design space/{More pitches and shapes, support layout, multi-objective optimization.},
+    9.2/0/teal/atom/Richer nanofluid physics/{Other hybrids, base fluids, two-phase models, stability and sedimentation.},
+    2.3/-2.75/rosered/clock/Transient operation/{Daily flux variation, start-up and shut-down, changing ambient.},
+    6.9/-2.75/mint/coins/Techno-economics/{Pumping power, nanofluid cost, manufacturability, maintenance.}}{
+    \node[fw=\c] (n) at (\x,\y) {\textbf{\t}\\[2pt]\d};
+    \node[ic=\c] at (n.north west) {\faIcon{\i}};}
+\end{tikzpicture}
+\end{frame}
+
+% ==================================================================
+% CLOSING
+% ==================================================================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \coordinate (S) at ([yshift=1.3cm]current page.center);
+  \foreach \a in {0,30,...,330}{\draw[sun,line width=1.6pt] ($(S)+(\a:0.75)$) -- ($(S)+(\a:1.15)$);}
+  \fill[sun] (S) circle (0.58);
+  \node[text=white,font=\bfseries\fontsize{34}{34}\selectfont] at ([yshift=-0.75cm]current page.center) {Thank You};
+  \node[text=white!80,font=\large] at ([yshift=-1.75cm]current page.center) {\faIcon[regular]{comments}\enspace Questions and Discussion};
+  \fill[solar] ([yshift=1.05cm]current page.south west) rectangle ([yshift=1.13cm]current page.south east);
+  \node[text=white!70,font=\small] at ([yshift=0.55cm]current page.south) {Nuradin Abdukadir Ahmed \enspace|\enspace KFUPM \enspace|\enspace December 2026};
+\end{tikzpicture}
+\end{frame}}
+
+% ==================================================================
+% BACKUP
+% ==================================================================
+\appendix
+\begin{frame}{Backup: Wall Thickness Contours}
+\centering\includegraphics[height=0.82\textheight]{thick_contours}
+\end{frame}
+
+\begin{frame}{Backup: Hybrid Nanofluid and Concentration Contours}
+\begin{columns}[c]
+\column{0.5\textwidth}\centering\includegraphics[height=0.62\textheight]{nf_contours}\\{\scriptsize Smooth, \ce{Fe2O3}-GO, \ce{Al2O3}-MWCNT, Ag-MgO ($\varphi=2\%$)}
+\column{0.5\textwidth}\centering\includegraphics[height=0.62\textheight]{conc_contours}\\{\scriptsize Smooth, Ag-MgO 0.5, 1, 2\%}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: Validation Against Heat Loss and Enhanced Geometry}
+\begin{columns}[c]
+\column{0.45\textwidth}\centering\includegraphics[width=\linewidth]{val_heatloss}\\{\scriptsize Heat loss vs.\ Mwesigye et al. [73]}
+\column{0.55\textwidth}\centering\includegraphics[width=\linewidth]{val_sheikh}\\{\scriptsize $h$ and $f$ vs.\ Sheikholeslami et al. [74]}
+\end{columns}
+\end{frame}
+
+\end{document}
