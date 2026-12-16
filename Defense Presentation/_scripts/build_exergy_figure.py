@@ -52,8 +52,8 @@ ax.legend(handles=handles, loc="upper right", fontsize=10.5, frameon=True, frame
 # zoom inset at 500 K, where the three cases separate slightly
 ins = ax.inset_axes([0.60, 0.07, 0.34, 0.28])
 draw(ins, 7, 2.0)
-ins.set_xlim(0.19, 0.21)
-ins.set_ylim(36.3, 36.95)
+ins.set_xlim(0.197, 0.203)
+ins.set_ylim(36.0, 37.1)
 ins.set_xticks([])
 ins.set_yticks([])
 rect = Rectangle((0.19, 36.3), 0.02, 0.65, fill=False, ec="black", lw=1)
