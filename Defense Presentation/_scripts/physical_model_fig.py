@@ -31,7 +31,6 @@ ax_c.set_title("(c) Promoter geometry", fontsize=17, y=-0.06)
 oB = (60, 125)
 lab(ax_b, "Absorber tube", (1300, 350), (1250, 215), oB)
 lab(ax_b, "Twisted promoter", (920, 470), (700, 230), oB)
-lab(ax_b, "Tube axis", (300, 475), (150, 380), oB)
 ax_b.text((1565-60)/2, 700-125, "Twist pitch, $P_t$ = 200, 300, 400 mm", ha="center",
           fontsize=16, fontweight="bold", color="#1F3864")
 ax_b.set_title("(b) Side view", fontsize=17, y=-0.17)
