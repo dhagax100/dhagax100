@@ -81,3 +81,8 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 ## Update: physical model and literature
 - Nazir table slide removed. Mwesigye 2016a bullet on the overview now uses the thesis values (4-68 %, efficiency 5-10 %). Deck is 42 slides.
 - Physical Model slide: absorber-tube labels removed; dpo, tp dimensioned in engineering style; Pt marked over one full turn in a vector side view (the CAD side view shows only about 0.6 of a pitch); new front view with dpo, dpi, dti, dto, tp; twist-pitch equation removed. Front view is not to scale.
+
+## Update: citations and LS-2 slide
+- Governing Equations and Performance Parameters now carry citations (ANSYS 2019, Incropera and DeWitt 2006, Shih 1995, Webb 1981, Bejan 1996, Bellos 2017, Jaramillo 2016, Petela 1964). Add all to the references slides.
+- LS-2 experimental data slide deleted (deck is 41 slides). The Conclusions slide still quotes the 9.16 % temperature-gain deviation against the LS-2 test data; decide whether to keep it.
+- Bellos 2016 label is ambiguous in the thesis list (refs 24 and 58 are both 2016): use 2016a/2016b on the references slides.
