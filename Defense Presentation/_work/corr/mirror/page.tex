@@ -1,0 +1,28 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.4cm,top=2.2cm,bottom=2.0cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{setspace}\usepackage{xcolor}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setstretch{1.55}
+\renewcommand{\theequation}{4.\arabic{equation}}
+\begin{document}
+\textbf{4.4\quad Proposed Correlations}\par\vspace{4pt}
+Empirical correlations were developed from the present CFD dataset to provide direct predictive expressions for the heat transfer coefficient, the friction factor, and the thermal efficiency of the improved receiver ($P_t=200$ mm, $d_{po}/d_{ti}=0.25$, $t_p/d_{po}=0.10$) operating with the Ag--MgO hybrid nanofluid. The coefficients were obtained by nonlinear regression to minimize the total sum of squared relative errors between the predicted values and the numerical data. Therefore, the proposed equations represent compact semi-empirical models that are valid within the investigated operating range.
+\vspace{8pt}
+\begin{align}
+h &= 0.022954\,Re^{0.83948}\left(\frac{Pr}{1-\phi}\right)^{0.50208} + \frac{1.3754\times10^{6}}{T_{in}^{\,1.711}} - 0.013801\,Re\,\phi \\[10pt]
+f &= \frac{3.1983}{Re^{0.58154}} - \frac{2.1851\times10^{7}}{Re^{2.5553}} \\[10pt]
+\eta_{th} &= 62.561 + 1.3092\,\ln(Re) - 16904\,\frac{\left(\dfrac{T_{in}-300}{1000}\right)^{1.6964}}{Re^{0.49334}} + 30.397\,\phi
+\end{align}
+\begin{center}\vspace{-4pt}
+$5000\le Re\le 30000$\\ $400\le T_{in}\le 600$ K\\ $0.005\le \phi\le 0.02$
+\end{center}
+\vspace{2pt}
+where $h$ is in W\,m$^{-2}$K$^{-1}$, $f$ is the Fanning friction factor, $\eta_{th}$ is in \%, $T_{in}$ is in K, $\phi$ is the total nanoparticle volume fraction (fraction), and $Pr=\mu_{hnf}C_{p,hnf}/k_{hnf}$ is evaluated for the hybrid nanofluid at $T_{in}$ and $\phi$.
+\vspace{6pt}
+
+The accuracy of the proposed correlations confirms their strong alignment with the CFD results. The heat transfer coefficient correlation achieved $R^2=0.9976$, with a maximum error of 5.05\% and an average error of 1.98\%. The friction factor correlation showed $R^2=0.9700$, with a maximum error of 8.03\% and an average error of 3.61\%. The thermal efficiency correlation provided the highest agreement, with $R^2=0.9947$, a maximum error of 2.88\% and an average error of 0.80\%. The friction factor depends on the Reynolds number alone within the scatter of the data, so neither $\phi$ nor $T_{in}$ appears in Eq.\,(4.2).
+
+\vfill
+{\footnotesize\color[gray]{0.45}Draft note: the 400~K and 600~K data points (except one 400~K run) are provisional and will be replaced by the completed simulations; the heat transfer coefficient and friction factor fits exclude the 18 extrapolated or repaired points of the 500~K dataset.}
+\end{document}

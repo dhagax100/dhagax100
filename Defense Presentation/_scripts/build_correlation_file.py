@@ -477,6 +477,90 @@ for i, (t, b) in enumerate(lines, 1):
     c.alignment = Alignment(wrap_text=True, vertical="top")
 rd.column_dimensions["A"].width = 150
 
-wb._sheets = [wb[n] for n in ["README", "Results", "Data", "Eta data", "Fits", "Actual400", "Data500", "Props", "Settings"]]
+
+# ============================================================ Mirror-style
+import json
+MF = json.load(open("_work/corr/mirror_fit.json"))
+FR_ = np.load("_work/corr/full_rows.npy")
+ms = wb.create_sheet("Mirror-style")
+ms["A1"] = "Correlations in the style of the reference (nonlinear least squares). Coefficients are typed (fitted offline); fitted values, deviations and statistics are live."
+ms["A1"].font = Font(name=FN, size=12, bold=True, color=NAVY)
+ms["A2"] = ("h = a1 Re^b1 (Pr/(1-phi))^b2 + a3/T_in^b3 + a4 Re phi     |     f = a1/Re^b1 - a2/Re^b2     |     "
+            "eta_th = a1 + a2 ln(Re) - a3 ((T_in-300)/1000)^b3 / Re^b4 + a5 phi     (phi as a fraction)")
+ms["A2"].font = f_norm
+head(ms, 4, ["Correlation", "a1", "b1 / a2", "b2 / a3", "a3 / b3", "b3 / b4", "a4 / a5", "Fit set", "R^2 (fit set)", "Max dev (%)", "Avg dev (%)", "R^2 (all)", "Max dev all (%)"], height=36)
+CO = {}
+for r, (key, label) in enumerate((("h", "h (W/m2K), Eq. 4.1"), ("f", "f (Fanning), Eq. 4.2"), ("eta", "eta_th (%), Eq. 4.3")), 5):
+    ms.cell(row=r, column=1, value=label)
+    for k, v in enumerate(MF[key]["params"]):
+        c = ms.cell(row=r, column=2 + k, value=v)
+    CO[key] = r
+for r in (5, 6, 7):
+    for j in range(1, 14):
+        style(ms.cell(row=r, column=j), f_in if 2 <= j <= 7 else f_norm, center=(j != 1))
+        if 2 <= j <= 7:
+            ms.cell(row=r, column=j).number_format = "0.000000E+00" if abs(ms.cell(row=r, column=j).value or 0) > 1e4 else "0.00000"
+ms["A9"] = "Parameter order: h: a1, b1, b2, a3, b3, a4.   f: a1, b1, a2, b2.   eta_th: a1, a2, a3, b3, b4, a5."
+ms["A9"].font = Font(name=FN, italic=True)
+head(ms, 11, ["Status", "In h and f fit (1 = yes)", "T_in (K)", "phi (%)", "Re", "Pr (hnf at T_in)", "h (W/m2K)", "f", "eta_th (%)",
+              "h fitted", "f fitted", "eta fitted", "dev h (%)", "dev f (%)", "dev eta (%)"], height=40)
+rowsN = len(FR_)
+M0 = 12
+Rei_ = np.tile(np.repeat(np.arange(6), 3), 3)
+phj_ = np.tile(np.arange(3), 18)
+for k in range(rowsN):
+    Tk, pk, rk, prk, hk, fk, ek, ak = FR_[k]
+    r = M0 + k
+    i, j = Rei_[k], phj_[k]
+    flagged = (j == 0 and i in (2, 3, 5)) or (j == 1 and i in (4, 5)) or (j == 2 and i == 2)
+    status = "ACTUAL" if ak == 1 else "PREDICTED"
+    if ak == 1 and Tk == 500 and flagged:
+        status = "ACTUAL*"
+    fillk = fill_a if status == "ACTUAL" else fill_s if status == "ACTUAL*" else fill_p
+    vals = [status, 0 if flagged else 1, Tk, pk, rk]
+    for c_, v in enumerate(vals, 1):
+        ms.cell(row=r, column=c_, value=v)
+    t_i = TIN.index(int(Tk))
+    blk = PHI.index(pk) + 1
+    ms.cell(row=r, column=6, value=f"=Props!H{PROW[(blk, int(Tk))]}")
+    ms.cell(row=r, column=7, value=float(hk))
+    ms.cell(row=r, column=8, value=float(fk))
+    ms.cell(row=r, column=9, value=float(ek))
+    P = lambda col, key=None: f"${col}${CO['h']}"
+    ms[f"J{r}"] = (f"=$B$5*E{r}^$C$5*(F{r}/(1-D{r}/100))^$D$5+$E$5/C{r}^$F$5+$G$5*E{r}*D{r}/100")
+    ms[f"K{r}"] = f"=$B$6/E{r}^$C$6-$D$6/E{r}^$E$6"
+    ms[f"L{r}"] = f"=$B$7+$C$7*LN(E{r})-$D$7*((C{r}-300)/1000)^$E$7/E{r}^$F$7+$G$7*D{r}/100"
+    ms[f"M{r}"] = f"=ABS(J{r}-G{r})/G{r}*100"
+    ms[f"N{r}"] = f"=ABS(K{r}-H{r})/H{r}*100"
+    ms[f"O{r}"] = f"=ABS(L{r}-I{r})/I{r}*100"
+    for j_ in range(1, 16):
+        c = ms.cell(row=r, column=j_)
+        style(c, f_bold if j_ == 1 else (f_in if j_ in (7, 8, 9) else f_norm), fill=fillk if j_ <= 5 or j_ in (7, 8, 9) else None,
+              fmt={6: "0.00", 7: "0.0", 8: "0.00000", 9: "0.00", 10: "0.0", 11: "0.00000", 12: "0.00", 13: "0.0", 14: "0.0", 15: "0.00"}.get(j_))
+ML = M0 + rowsN - 1
+Y_ = {"h": ("G", "J", "M"), "f": ("H", "K", "N"), "eta": ("I", "L", "O")}
+for key, (yc, pc, dc) in Y_.items():
+    r = CO[key]
+    mask = f"$B${M0}:$B${ML}" if key in ("h", "f") else f"1+0*$B${M0}:$B${ML}"
+    y = f"${yc}${M0}:${yc}${ML}"
+    p = f"${pc}${M0}:${pc}${ML}"
+    d = f"${dc}${M0}:${dc}${ML}"
+    ms[f"H{r}"] = f"=SUMPRODUCT({mask})" if key in ("h", "f") else f"=ROWS({y})"
+    ms[f"I{r}"] = f"=1-SUMPRODUCT(({mask})*({y}-{p})^2)/SUMPRODUCT(({mask})*({y}-SUMPRODUCT(({mask})*{y})/SUM({mask}))^2)"
+    ms[f"J{r}"] = f"=SUMPRODUCT(MAX(({mask})*{d}))"
+    ms[f"K{r}"] = f"=SUMPRODUCT(({mask})*{d})/SUM({mask})" if key in ("h", "f") else f"=AVERAGE({d})"
+    ms[f"L{r}"] = f"=1-SUMPRODUCT(({y}-{p})^2)/SUMPRODUCT(({y}-AVERAGE({y}))^2)"
+    ms[f"M{r}"] = f"=MAX({d})"
+    for j_ in range(8, 14):
+        style(ms.cell(row=r, column=j_), f_bold, fmt="0.0000" if j_ in (9, 12) else "0.0" if j_ in (10, 11, 13) else "0")
+ms["A8"] = ("h and f are fitted on the 36 points that are not flagged (the 18 extrapolated, repaired or diverged points of the thesis set are excluded, with their 400 and 600 K "
+            "counterparts); eta_th is fitted on all 54. Refit when real runs replace the yellow rows.")
+ms["A8"].font = Font(name=FN, italic=True)
+ms.column_dimensions["A"].width = 24
+for col in "BCDEFGHIJKLMNO":
+    ms.column_dimensions[col].width = 14
+ms.freeze_panes = "A12"
+
+wb._sheets = [wb[n] for n in ["README", "Results", "Mirror-style", "Data", "Eta data", "Fits", "Actual400", "Data500", "Props", "Settings"]]
 wb.save(out)
 print("saved", out)

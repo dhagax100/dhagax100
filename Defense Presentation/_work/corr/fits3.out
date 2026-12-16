@@ -1,0 +1,16 @@
+clean points 36
+F1 mirror (clean) fit-set (np.float64(0.9127), np.float64(12.94), np.float64(5.88)) all (np.float64(0.9145), np.float64(21.54), np.float64(6.04)) 
+   params [-3.246157e+01  1.601411e-04  3.263393e+01 -5.306458e-04  1.257020e-04]
+F2 Re-power x phi poly (clean) fit-set (np.float64(0.8756), np.float64(14.87), np.float64(5.49)) all (np.float64(0.8704), np.float64(21.97), np.float64(6.55)) 
+   params [ 2.089070e-01  3.284780e-01  4.799258e+01 -1.911437e+03]
+F3 sum Re powers (clean) fit-set (np.float64(0.9734), np.float64(7.98), np.float64(3.33)) all (np.float64(0.9651), np.float64(13.9), np.float64(4.18)) 
+   params [ 4.933031e+00  6.221506e-01 -8.650410e+05  5.198040e-02  2.120325e+00]
+E1 mirror (clean) fit-set (np.float64(0.9172), np.float64(10.84), np.float64(3.93)) all (np.float64(0.9051), np.float64(10.84), np.float64(3.75)) 
+   params [-6.873793e+04  6.873129e+04  1.254077e-04  2.162179e+02  1.883941e+00
+  1.324905e+01]
+E2 interaction (clean) fit-set (np.float64(0.9945), np.float64(2.52), np.float64(0.95)) all (np.float64(0.9937), np.float64(2.52), np.float64(0.89)) 
+   params [-8.628034e+03  8.693844e+03  1.073274e-04  2.256330e+04  1.712219e+00
+  5.245658e-01  3.163551e+01]
+E3 (clean) fit-set (np.float64(0.9912), np.float64(4.08), np.float64(1.21)) all (np.float64(0.9919), np.float64(4.08), np.float64(1.02)) 
+   params [ 6.750299e+01  5.296945e-01  2.899358e-01  4.259428e+01  1.616155e+00
+ -3.829461e+02 -5.276839e-01  2.735301e+01]

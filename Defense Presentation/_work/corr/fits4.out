@@ -1,0 +1,11 @@
+clean points 36
+E4 log+interaction (clean) fit-set (np.float64(0.9945), np.float64(2.52), np.float64(0.95)) all (np.float64(0.9937), np.float64(2.52), np.float64(0.89)) 
+   params [6.580249e+01 9.343194e-01 2.256239e+04 1.712264e+00 5.245566e-01
+ 3.163419e+01]
+E5 no phi term (clean) fit-set (np.float64(0.9945), np.float64(2.94), np.float64(0.97)) all (np.float64(0.9939), np.float64(2.94), np.float64(0.88)) 
+   params [6.501067e+01 1.058432e+00 2.215769e+04 1.719065e+00 5.218055e-01]
+F4 (clean) fit-set (np.float64(0.9714), np.float64(6.13), np.float64(3.22)) all (np.float64(0.2553), np.float64(131.69), np.float64(11.81)) 
+   params [ 6.376386e-02  1.664880e-01 -4.741892e-53 -6.391009e+00 -7.979318e+00
+ -5.866024e-06]
+F5 exp (clean) fit-set (np.float64(0.9785), np.float64(8.94), np.float64(2.65)) all (np.float64(0.965), np.float64(18.52), np.float64(3.7)) 
+   params [ 9.252783e-06 -6.325847e-01  9.986523e+00 -3.344765e-02  1.223887e+00]
