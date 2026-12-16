@@ -94,3 +94,4 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 
 ## Batch queue (apply only when told "fix all")
 1. Delete slide "Heat Transfer Enhancement Routes and Their Penalty" (Literature Review overview, currently slide 11).
+2. Physical Model slide, panel (b): mark Pt correctly (from where to where). Current drawing marks it between two crests of a highlighted corner line; rework so the extent is unambiguous (candidate: same-edge crest to crest on the silhouette with the full 360 degree turn shown, and match the CAD pitch of 200/300/400 mm).
