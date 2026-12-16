@@ -91,3 +91,6 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 - Sheikholeslami h and f validation figures and the trend text removed; the heat-loss slide now shows only Mwesigye 2013. Check whether the Conclusions slide and the Q&A still quote the Sheikholeslami deviations.
 - Property models cited: Timofeeva 2009 (rho, Cp, k, mu), Dow 2012 (Syltherm 800 polynomials). Nanoparticle property values come from the thesis table (cites Mohammed, not used on slides); source still to decide.
 - Mesh figure enlarged; y+ moved to its own slide with the equation (ANSYS 2019). Deck is 42 slides.
+
+## Batch queue (apply only when told "fix all")
+1. Delete slide "Heat Transfer Enhancement Routes and Their Penalty" (Literature Review overview, currently slide 11).
