@@ -42,6 +42,7 @@ lines = [
     ("COLOUR CODE", True),
     ("Green row = ACTUAL (Fluent output or the existing thesis run). Yellow row = PREDICTED (formula, to be replaced by the real run).", False),
     ("Blue font = typed input. Black font = formula.", False),
+    ("The figure PNG shows all points as solid markers (advisor request); the status of every point is recorded only in this workbook.", False),
     ("", False),
     ("HOW TO REPLACE A PREDICTION", True),
     ("1. On sheet Exergy, type the real mdot_in and t_out into the blue cells of that row.  2. Change the status to ACTUAL.  3. Everything else, the figure data and the chart, recalculates.", False),
