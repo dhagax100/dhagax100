@@ -88,7 +88,7 @@ def draw(t=0.0):
     ax.set_xlim(0, 76); ax.set_ylim(0, 45.5); ax.axis("off"); ax.set_aspect("equal")
 
     def lab(text, xy, tip=None, color="#1A1A1A", ha="center", size=12):
-        kw = dict(fontsize=size, fontweight="bold", color=color, ha=ha, va="center",
+        kw = dict(fontsize=size, fontweight="normal", color=color, ha=ha, va="center",
                   bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.9), zorder=12)
         if tip is None:
             ax.text(xy[0], xy[1], text, **kw)
@@ -105,16 +105,8 @@ def draw(t=0.0):
     ax.add_patch(Circle((sx, sy), 2.3, color=GOLD, zorder=7))
     for a in np.linspace(0, 2 * np.pi, 13)[:-1]:
         ax.plot([sx + 3.0 * np.cos(a), sx + 4.2 * np.cos(a)], [sy + 3.0 * np.sin(a), sy + 4.2 * np.sin(a)], color=GOLD, lw=2, zorder=7)
-    lab("Sun", (23.5, 42.6), ha="left")
     lab("Parabolic mirror", (13.5, 3.2), tip=PROJ(0.3, 0.6, 0.03))
     lab("Receiver tube\non the focal line", (9.0, 31.5), tip=PROJ(0, 4.6, F))
-    # dimension arrow for the length
-    p0, p1 = PROJ(2.45, 0.0, -0.1), PROJ(2.45, LEN, -0.1)
-    ax.annotate("", xy=p1, xytext=p0, arrowprops=dict(arrowstyle="<->", color="#374151", lw=1.4), zorder=9)
-    ang = np.degrees(np.arctan2(p1[1] - p0[1], p1[0] - p0[0]))
-    mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-    ax.text(mx + 1.2, my - 2.4, "Length", fontsize=12, fontweight="bold", color="#374151", rotation=ang, ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85), zorder=12)
     # zoom circle at the far end of the tube
     ax.add_patch(Circle(END, 3.0, fc="none", ec="#64748B", lw=1.4, ls="--", zorder=8))
 
