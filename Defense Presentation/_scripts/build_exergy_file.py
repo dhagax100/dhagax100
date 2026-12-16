@@ -262,10 +262,44 @@ for k in range(3):
     ch.series.append(s)
 ch.height, ch.width = 9.5, 16
 fd.add_chart(ch, "A8")
+fd["A7"] = "Live chart (Excel default style; updates with the cells above). The exact report figure is on sheet Figure."
+fd["A7"].font = Font(name="Times New Roman", italic=True)
+
+fg = wb.create_sheet("Figure")
+fg["A1"] = "Exergetic efficiency against (T_in - T_amb)/I_b: smooth tube, improved geometry, improved geometry + Ag-MgO at 1 % (50:50), Re = 5,000"
+fg["A1"].font = Font(name="Times New Roman", size=12, bold=True, color=NAVY)
 if fig:
     img = XLImage(fig)
-    img.width, img.height = 560, 448
-    fd.add_image(img, "K2")
+    img.width, img.height = 780, 624
+    fg.add_image(img, "A3")
+fg["A44"] = "Values behind the figure are on sheets Exergy and Figure data. The figure is a static image: after replacing predicted points, regenerate it from the updated values."
+fg["A44"].font = Font(name="Times New Roman", italic=True)
+
+fo = wb.create_sheet("Fluent outputs")
+head(fo, 1, ["Case", "T_in (K)", "Status", "heat_transfer_rate (W)", "mdot_in (kg/s)", "mdot_out (kg/s)", "p_in (Pa)",
+             "p_out (Pa)", "t_in (K)", "t_out (K)", "t_wall, outer (K)", "tau_wall (Pa)", "wall_heat_flux (W/m2)", "y+ avg", "y+ max", "Source"])
+fo.row_dimensions[1].height = 32
+fluent = [
+    ("Improved + Ag-MgO @1%", 400, "ACTUAL", 15656.891, 0.58641503, -0.58641503, 55.139539, 0, 400, 415.73195, 586.11595, 0.22964845, 37764.877, 0.022478172, 0.081215218, "Fluent report, this study"),
+    ("Improved + Syltherm-800", 500, "ACTUAL", 15656.891, 0.20283554, -0.20283554, 9.0024472, 0, 500, 539.17394, 772.29632, 0.037444163, 37764.876, 0.021782016, 0.078897655, "Fluent report, this study"),
+    ("Improved + Ag-MgO @1%", 500, "ACTUAL", 15656.891, 0.21991858, -0.21991858, 9.5845491, 0, 500, 538.78568, 764.08624, 0.039916399, 37764.874, 0.022453052, 0.081131823, "Fluent report, this study"),
+    ("Smooth + Syltherm-800", 500, "ACTUAL", None, 0.20882601, None, 4.3182269, 0, 500, 537.92344, None, None, None, None, None, "Grand_Efficiency_File, Case 1 (only mdot, T_out, p_in available)"),
+]
+for i, row in enumerate(fluent, 2):
+    for j, v in enumerate(row, 1):
+        c = fo.cell(row=i, column=j, value=v if v is not None else "n/a")
+        c.border, c.font = box, (f_input if 4 <= j <= 15 and v is not None else f_norm)
+        c.fill = fill_actual
+        c.alignment = Alignment(horizontal="center")
+fo["A7"] = "p_out is 0 Pa gauge in every run (the exported p_out field is a duplicate temperature and is not used). t_wall is the area-averaged outer tube wall."
+fo["A8"] = "Predicted cases have no Fluent output yet; they appear only on sheet Exergy."
+for a in ("A7", "A8"):
+    fo[a].font = Font(name="Times New Roman", italic=True)
+for col, w in zip("ABCDEFGHIJKLMNOP", (26, 9, 10, 14, 13, 13, 11, 9, 9, 11, 12, 12, 14, 10, 10, 52)):
+    fo.column_dimensions[col].width = w
+
+order = ["README", "Figure", "Exergy", "Fluent outputs", "Constants", "Properties", "Model check", "Figure data"]
+wb._sheets = [wb[n] for n in order]
 
 wb.save(out)
 print("saved", out)
