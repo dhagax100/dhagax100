@@ -86,3 +86,8 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 - Governing Equations and Performance Parameters now carry citations (ANSYS 2019, Incropera and DeWitt 2006, Shih 1995, Webb 1981, Bejan 1996, Bellos 2017, Jaramillo 2016, Petela 1964). Add all to the references slides.
 - LS-2 experimental data slide deleted (deck is 41 slides). The Conclusions slide still quotes the 9.16 % temperature-gain deviation against the LS-2 test data; decide whether to keep it.
 - Bellos 2016 label is ambiguous in the thesis list (refs 24 and 58 are both 2016): use 2016a/2016b on the references slides.
+
+## Update: validation, properties, mesh
+- Sheikholeslami h and f validation figures and the trend text removed; the heat-loss slide now shows only Mwesigye 2013. Check whether the Conclusions slide and the Q&A still quote the Sheikholeslami deviations.
+- Property models cited: Timofeeva 2009 (rho, Cp, k, mu), Dow 2012 (Syltherm 800 polynomials). Nanoparticle property values come from the thesis table (cites Mohammed, not used on slides); source still to decide.
+- Mesh figure enlarged; y+ moved to its own slide with the equation (ANSYS 2019). Deck is 42 slides.
