@@ -22,3 +22,4 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 ## Parked for later
 - Lever badges on the Results slides ("Lever 1: promoter", "Lever 2: fluid", plus a one-line verdict). Raise this again when we reach Results.
 - Methodology, Physical Model slide: explain the promoter (why hollow, twisted, square) using the user-built figure.
+- Methodology, Performance Parameters slide: explain the heat chain (q″ = h ΔT, h ≈ k/δ, Nu = D/δ, master equation ΔT = q″δ/k) with a visual, as taught in Session A. Build when we reach Methodology.
