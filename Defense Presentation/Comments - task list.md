@@ -18,3 +18,7 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 | 11 | "In the study plan in slide 20, we have 3 stages, which is geometry stage, and 2 stages, which is the working fluid stage. But the word geometry stage and work fluid stage comes below the stages. We should put it above. We should start the slide with geometry stage, working fluid stage, and these arrows in which we have all the stages should come right below it. Okay, so I think that's enough." | Applied | - |
 | 12 | "In slide 22, the effective twist page, we should also tell the value of the average PEC for each twist page value, okay? So that the 200 millimeter twist page should be very clear." | Applied: mean PEC per pitch not stated in thesis text; from Grand_Geo_File published values 1.161 / 1.160 / 1.159; Pt=200 lead depends on adjusted Re=20,000 point (raw mean 1.158). Awaiting user decision. | - |
 | 12a | "1." (show mean PEC 1.161 / 1.160 / 1.159 for Pt = 200 / 300 / 400 mm) | Applied; thesis needs these means added, Re = 20,000 adjustment to be defended | - |
+
+## Parked for later
+- Lever badges on the Results slides ("Lever 1: promoter", "Lever 2: fluid", plus a one-line verdict). Raise this again when we reach Results.
+- Methodology, Physical Model slide: explain the promoter (why hollow, twisted, square) using the user-built figure.
