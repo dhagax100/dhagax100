@@ -36,7 +36,7 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 ### A. Citations and references
 1. **Slide 5:** keep the slide as it is; add the citation to the PV "10-20 %" bullet (Olia 2019; Dupeyrat 2014). Possible stronger primary PV source to verify (NREL module efficiency data). Not applied yet.
 2. **References slides:** add 1-2 slides with full references for every citation in the deck. Placement open (earlier rule: nothing after Recommendations and Acknowledgments). Citations now in the deck:
-   Olia 2019 (3, 5); Lewis 2006 (4); Kim 2025 (4, 7); Dupeyrat 2014 (5); IRENA 2015 (6); Nazir 2021 (10, 13); Mwesigye 2016a and 2016b (10, 12, 13); Bellos 2016 (12); Khan 2020 (12); Mwesigye 2014 (16, 17); Timofeeva 2009 (19); Dudley 1994 (23); Mwesigye 2013 (24); Sheikholeslami 2022 (24); Gnielinski and Petukhov correlations (validation, no year on slide).
+   Olia 2019 (3, 5); Lewis 2006 (4); Kim 2025 (4, 7); Dupeyrat 2014 (5); IRENA 2015 (6); Nazir 2021 (10, 13); Mwesigye 2016a and 2016b (10, 12, 13); Bellos 2016 (12); Khan 2020 (12); Mwesigye 2014 (16, 17); Timofeeva 2009 (19); Dudley 1994 (23); Mwesigye 2013 (24); Sheikholeslami 2022 (24); Gnielinski and Petukhov correlations (validation, no year on slide); added on slide 6: Kalogirou 2004, IEA 2010, Cabrera 2013, Li 2019 (thesis references [8], [10], [13], [14]).
    Check that the a/b labels of Mwesigye 2016 match the thesis reference list.
 3. **Trough plant electric efficiency** (design point 24-26 %, annual 13-15 %, SunShot Vision Study 2012): unverified, PDF not opened; only needed if the PV/trough comparison is built.
 
