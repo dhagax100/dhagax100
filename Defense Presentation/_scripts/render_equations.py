@@ -40,6 +40,9 @@ EQ = {
     "corr_h": r"\dfrac{h}{h_0}=1.234-0.501\,\mathit{Re}^{*}+0.204\,\mathit{Re}^{*2}+0.595\,\varphi-0.157\,\varphi^{2}-0.123\,\mathit{Re}^{*}\varphi",
     "corr_f": r"\dfrac{f}{f_0}=1.020-0.030\,\mathit{Re}^{*}-0.025\,\mathit{Re}^{*2}+0.227\,\varphi-0.124\,\varphi^{2}+0.049\,\mathit{Re}^{*}\varphi",
     "corr_eta": r"\eta_{th}=2.775+6.528\,\ln(\mathit{Re})",
+    "corr_h2": r"h=0.022954\,\mathit{Re}^{0.83948}\left(\dfrac{\mathit{Pr}}{1-\varphi}\right)^{0.50208}+\dfrac{1.3754\times10^{6}}{T_{in}^{1.711}}-0.013801\,\mathit{Re}\,\varphi",
+    "corr_f2": r"f=\dfrac{3.1983}{\mathit{Re}^{0.58154}}-\dfrac{2.1851\times10^{7}}{\mathit{Re}^{2.5553}}",
+    "corr_eta2": r"\eta_{th}=62.561+1.3092\,\ln(\mathit{Re})-16904\,\dfrac{\left(\dfrac{T_{in}-300}{1000}\right)^{1.6964}}{\mathit{Re}^{0.49334}}+30.397\,\varphi",
     "restar": r"\mathit{Re}^{*}=\mathit{Re}/10{,}000",
     # validation
     "gniel": r"\mathit{Nu}=\dfrac{(f/8)(\mathit{Re}-1000)\mathit{Pr}}{1+12.7\,(f/8)^{1/2}\left(\mathit{Pr}^{2/3}-1\right)}",
