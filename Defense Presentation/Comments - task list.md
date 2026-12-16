@@ -68,3 +68,4 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 
 ### E. Support documents out of date
 24. Speaking script, Q&A preparation, Number trace, PLAN and BUILD notes still follow the old slide order and numbers (deck now has 41 slides).
+- Slide 7: figure replaced by an original animated diagram (_scripts/ptc_diagram.py; GIF animates in Slide Show mode, PDF shows the still). Kim 2025 schematic removed from slide 7; Kim 2025 stays cited on slide 4 (references slides). Optional: step-by-step PowerPoint animation of the components instead of the GIF.
