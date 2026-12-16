@@ -26,3 +26,4 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 - Literature Review: come back later. Add the scatter plot (Nu/Nu0 vs f/f0, literature inserts vs this work, labelled "different conditions") when we return.
 - Advisor request: build a figure like the reference exergetic-efficiency vs (Tin - Tamb)/Ib figure, using predicted points for missing inlet temperatures until real runs replace them.
 - Exergy figure for the advisor: workbook and figure built with ACTUAL (Ag-MgO 400/500 K, improved geometry 500 K, smooth 500 K from the thesis) and PREDICTED points (smooth 400/600, improved 400/600, Ag-MgO 600). Replace predictions with real runs when done.
+- Correlations with T_in (advisor task 2): workbook built; h/h0 and f/f0 stay T-independent in the predicted data, eta_th gets a T* term. Predicted rows to be replaced with real runs.
