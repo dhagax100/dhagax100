@@ -1,0 +1,106 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.4cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{amsmath,array,booktabs,enumitem}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\definecolor{navy}{HTML}{1F3864}\definecolor{pale}{HTML}{F3F6FA}\definecolor{gold}{HTML}{E8A800}
+\definecolor{red}{HTML}{A61B1B}\definecolor{green}{HTML}{0F7B55}\definecolor{brown}{HTML}{9A6B00}
+\newtcolorbox{eq}[2][navy]{colback=pale,colframe=#1,fonttitle=\bfseries,title=#2,boxrule=0.9pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=5pt,after skip=3pt}
+\newcommand{\mem}[1]{\par\smallskip\textcolor{brown}{\textbf{Remember:} #1}}
+\newcommand{\sect}[2]{\vspace{4pt}{\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\large\bfseries #2}}}\vspace{2pt}}
+\begin{document}
+{\LARGE\bfseries\color{navy} Study card: heat, flow and scorecards}\\[1pt]
+{\color{gray}One chain from the sun to the verdict. Numbers marked $\dagger$ are rounded estimates for teaching, not thesis values.}
+
+\sect{navy}{A. The heat chain: why the wall runs hot}
+\textbf{Story in one sentence:} the sun pushes a fixed heat flux into the wall; the fluid takes it away too slowly, so the wall heats up until the temperature gap pushes the heat across.
+\begin{eq}{1.\; Heat flux: how much crosses the wall}
+\[ q'' = h\,(T_{w}-T_{f}) \qquad\Longrightarrow\qquad T_{w}-T_{f}=\frac{q''}{h} \]
+$q''$ (W/m$^2$): heat per square metre, set by the sun. $h$ (W/m$^2$K): watts moved per square metre for each degree of gap.
+\mem{flux is fixed, so the gap is whatever $h$ forces it to be. Small $h$, hot wall.}
+\end{eq}
+\begin{eq}{2.\; The boundary layer: why $h$ is small}
+\[ h\approx\frac{k}{\delta} \]
+A thin layer of slow fluid sits at the wall; heat crosses it by conduction only. $k$ (W/mK) is the fluid's conductivity, $\delta$ (m) the layer thickness.
+\mem{h is k over delta. Two ways to raise it: thin $\delta$ (\textbf{Lever 1, promoter}) or raise $k$ (\textbf{Lever 2, nanofluid}).}
+\end{eq}
+\begin{eq}{3.\; Nusselt number: $h$ without units}
+\[ \mathrm{Nu}=\frac{h\,D}{k}=\frac{D}{\delta} \]
+Nu is the tube diameter divided by the layer thickness. Bigger Nu means a thinner layer. $\mathrm{Nu}/\mathrm{Nu}_0=1.27$ means a layer about 1.27 times thinner than in the smooth tube.
+\mem{Nu = D over delta.}
+\end{eq}
+\begin{eq}[brown]{Master equation: one line that holds the whole thesis}
+\[ T_{w}-T_{f}=\frac{q''\,\delta}{k} \]
+\textbf{Sun} sets $q''$ (fixed) $\cdot$ \textbf{promoter} thins $\delta$ $\cdot$ \textbf{hybrid nanofluid} raises $k$. Every result in the thesis is one of these three terms moving.
+\end{eq}
+
+\sect{navy}{B. The flow: what carries the heat, and what pushing it costs}
+\begin{tabular}{@{}p{0.485\linewidth}@{\hspace{0.03\linewidth}}p{0.485\linewidth}@{}}
+\begin{eq}{Reynolds number}
+$\displaystyle \mathrm{Re}=\frac{\rho\,u\,D}{\mu}\quad\Rightarrow\quad u=\frac{\mathrm{Re}\,\mu}{\rho D}$\\
+Push over stick. More Re: more turbulence, thinner $\delta$.
+\mem{you pick Re; the velocity follows.}
+\end{eq}
+&
+\begin{eq}{Prandtl number}
+$\displaystyle \mathrm{Pr}=\frac{\mu\,C_p}{k}$\\
+How fast momentum spreads compared with heat. High Pr (oil): thin thermal layer. $\mathrm{Nu}\sim \mathrm{Re}^{0.8}\mathrm{Pr}^{0.4}$.
+\mem{double the flow, only $2^{0.8}\approx1.74\times$ the Nu.}
+\end{eq}
+\end{tabular}
+\begin{eq}{Friction factor and the pumping bill}
+$\displaystyle f=\frac{2\tau_w}{\rho u^{2}}\qquad \Delta P=f\,\frac{L}{D}\,\frac{\rho u^{2}}{2}\qquad P_{pump}=\Delta P\,\dot V\ \propto\ f\,u^{3}$\\
+$f$ is the drag the pump must beat. Double the velocity: about 8 times the pumping power if $f$ stays the same.
+\mem{Nu is the benefit; f is the cost.}
+\end{eq}
+\newpage
+\sect{green}{C. The four scorecards}
+\textbf{Worth it? \; Wasted? \; How much? \; How good?} \quad (PEC \; $\cdot$ \; entropy \; $\cdot$ \; $\eta_{th}$ \; $\cdot$ \; $\eta_{ex}$)
+\begin{eq}[green]{1.\; PEC: was the heat gain worth the pumping cost?}
+$\displaystyle \mathrm{PEC}=\frac{\mathrm{Nu}/\mathrm{Nu}_0}{(f/f_0)^{1/3}}\qquad \mathrm{PEC}_h=\frac{h/h_0}{(f/f_0)^{1/3}}$\\
+Subscript 0 = smooth tube, Syltherm 800. The cube root is the pumping law ($\propto f u^{3}$). PEC $>1$: gain wins. $\mathrm{PEC}_h$ is used for nanofluids because they change $k$, which would hide part of the gain inside Nu.
+\mem{PEC above 1 means worth it.}
+\end{eq}
+\begin{eq}[green]{2.\; Entropy generation: how much usable energy was wasted?}
+$\displaystyle S_{gen,T}=S_{gen,F}+S_{gen,H}\qquad \mathrm{Be}=\frac{S_{gen,H}}{S_{gen,T}}\qquad N_s=\frac{S_{gen,T}\ (\text{enhanced})}{S_{gen,T}\ (\text{smooth})}$\\
+Total waste = friction waste + heat-transfer (gap) waste. Be = the gap's share (your results: $\ge0.9999$, almost all waste is the wall-to-fluid gap). $N_s<1$: less waste than the smooth tube.
+\mem{a smaller gap means less waste.}
+\end{eq}
+\begin{eq}[green]{3.\; Thermal efficiency: how much sunlight became heat in the fluid?}
+$\displaystyle \eta_{th}=\frac{Q_u-Q_{loss}-P_p/\eta_{el}}{A_a I_b}\qquad Q_{loss}=A_o\big[h_r(T_{wo}-T_{sky})+h_v(T_{wo}-T_{amb})\big]$\\
+Got minus lost minus paid, over what the sun gave. $\eta_{el}=0.3$ (pump electricity is worth more than heat). A cooler wall loses less heat, so $\eta_{th}$ rises.
+\mem{(Got $-$ Lost $-$ Paid) / Sun.}
+\end{eq}
+\begin{eq}[green]{4.\; Exergetic efficiency: how good is that heat?}
+$\displaystyle \eta_{ex}=\frac{\dot m C_p\big[(T_{out}-T_{in})-T_{amb}\ln(T_{out}/T_{in})\big]}{A_a I_b\big[1+\tfrac13 (T_{amb}/T_s)^4-\tfrac43 (T_{amb}/T_s)\big]}$\\
+Work the fluid's heat could still do, over the work the sunlight could do. Hot heat has high exergy; warm heat has little.
+\mem{first law says how much, second law says how good.}
+\end{eq}
+\sect{brown}{D. Your numbers at a glance}
+\small
+\begin{tabular}{@{}p{0.5\linewidth}p{0.5\linewidth}@{}}
+\textbf{Smooth tube, Re = 5{,}000, 500 K} & \textbf{Results (from your thesis)}\\[1pt]
+Velocity $u\approx0.067$ m/s$^\dagger$, $\dot m\approx0.21$ kg/s$^\dagger$ &
+PEC falls from $\approx1.27$ (Re 5{,}000) to $\approx1.12$ (Re 30{,}000); twist pitch 200 mm best\\
+$\mathrm{Pr}\approx16^\dagger$, $f\approx0.039$ (validation plot) &
+Mean PEC by size ratio 0.15 / 0.20 / 0.25: 1.138 / 1.154 / 1.169\\
+$\mathrm{Nu}\approx55^\dagger\Rightarrow\delta\approx1.2$ mm$^\dagger$, $h\approx80$ W/m$^2$K$^\dagger$ &
+Best hybrid Ag--MgO: mean $\mathrm{PEC}_h=1.262$; best concentration 1 \%\\
+Wall 939 K, fluid $\approx540$ K: gap $\approx400$ K$^\dagger$, $q''\approx32$ kW/m$^2$$^\dagger$ &
+$S_{gen,T}$ at Re 30{,}000: 4.47 $\to$ 2.92 W/K; $N_s=0.653$ ($-34.7$ \%)\\
+Oil $k\approx0.096$ W/mK, $\mu\approx7.96\times10^{-4}$ Pa\,s &
+$\eta_{th}$ 52.7--68.0 \% $\to$ 57.7--69.7 \%; $\eta_{ex}$ flat at 35--37 \%
+\end{tabular}
+\normalsize
+\sect{navy}{E. Self-test}
+\begin{enumerate}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
+\item Flux doubles, $h$ unchanged. What happens to the gap? \textit{(It doubles.)}
+\item Nu goes from 55 to 70. Layer thicker or thinner? \textit{(Thinner, by about 21 \%.)}
+\item Re fixed, oil gets more viscous. Velocity? \textit{(Up, since $u=\mathrm{Re}\,\mu/\rho D$.)}
+\item Promoter doubles Nu and quadruples $f$. PEC? \textit{($2/4^{1/3}=1.26$; worth it.)}
+\item What does $\mathrm{Be}\approx1$ say? \textit{(Waste comes from the heat crossing the gap, not from friction.)}
+\item Why can $\eta_{th}$ rise while $\eta_{ex}$ stays flat? \textit{(More heat, but at a lower temperature: low-grade heat.)}
+\end{enumerate}
+\end{document}
