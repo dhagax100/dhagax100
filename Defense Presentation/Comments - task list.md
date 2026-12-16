@@ -70,3 +70,10 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 24. Speaking script, Q&A preparation, Number trace, PLAN and BUILD notes still follow the old slide order and numbers (deck now has 41 slides).
 - Slide 7: figure replaced by an original animated diagram (_scripts/ptc_diagram.py; GIF animates in Slide Show mode, PDF shows the still). Kim 2025 schematic removed from slide 7; Kim 2025 stays cited on slide 4 (references slides). Optional: step-by-step PowerPoint animation of the components instead of the GIF.
 - Slide 7 left panel is now a 3D isometric trough (_scripts/ptc_diagram3d.py). Next: slide 6 four technologies as isometric views (trough, linear Fresnel, tower, dish).
+
+## Update: literature review slides
+- Slide 9 (Two Levers) removed. Deck is now 43 slides.
+- Added three literature slides (passive alone, nanofluids alone, combined), three studies each. Figures are my own schematics and charts built from the thesis values, not copies of the papers' figures.
+- New citations for the references slides: Mwesigye 2014, Zhu 2017, Basbous 2016, Bellos and Tzivanidis 2018, Benabderrahmane 2016 (plus Mwesigye 2016a/b, Bellos 2016, Khan 2020, Nazir 2021).
+- Check: the overview slide still says entropy generation -59 % for Mwesigye 2016a; the thesis text only gives 4-68 % and 5-10 %.
+- Mean Mohammed 2022 / 2021 is deliberately not cited on these slides.
