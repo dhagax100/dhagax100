@@ -29,3 +29,42 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 - Correlations with T_in (advisor task 2): workbook built; h/h0 and f/f0 stay T-independent in the predicted data, eta_th gets a T* term. Predicted rows to be replaced with real runs.
 - Mirror-style correlations (nonlinear, with Pr, T_in, phi): h (R2 0.9976), f (0.9700), eta_th (0.9947); typeset page and workbook sheet Mirror-style built. Refit when real runs replace predictions (python3 _scripts/fit_mirror_style.py).
 - Deck updated: Proposed Correlations slide now shows the mirror-style correlations; new slide "Exergetic Efficiency against Inlet Temperature". Both contain predicted values until the runs finish. Grand reference workbook built (26 sheets).
+
+---
+## PENDING ISSUES REGISTER (single source of truth; updated 16 Dec 2026; apply in a batch fix later)
+
+### A. Citations and references
+1. **Slide 5:** keep the slide as it is; add the citation to the PV "10-20 %" bullet (Olia 2019; Dupeyrat 2014). Possible stronger primary PV source to verify (NREL module efficiency data). Not applied yet.
+2. **References slides:** add 1-2 slides with full references for every citation in the deck. Placement open (earlier rule: nothing after Recommendations and Acknowledgments). Citations now in the deck:
+   Olia 2019 (3, 5); Lewis 2006 (4); Kim 2025 (4, 7); Dupeyrat 2014 (5); IRENA 2015 (6); Nazir 2021 (10, 13); Mwesigye 2016a and 2016b (10, 12, 13); Bellos 2016 (12); Khan 2020 (12); Mwesigye 2014 (16, 17); Timofeeva 2009 (19); Dudley 1994 (23); Mwesigye 2013 (24); Sheikholeslami 2022 (24); Gnielinski and Petukhov correlations (validation, no year on slide).
+   Check that the a/b labels of Mwesigye 2016 match the thesis reference list.
+3. **Trough plant electric efficiency** (design point 24-26 %, annual 13-15 %, SunShot Vision Study 2012): unverified, PDF not opened; only needed if the PV/trough comparison is built.
+
+### B. Presentation content parked
+4. Physical Model slide: promoter explanation (why hollow, twisted, square).
+5. Literature Review: scatter plot Nu/Nu0 against f/f0 (literature vs this work, "different conditions"); decide whether Bellos 2016 and Khan 2020 stay in the combined box.
+6. Results slides: Lever badges (Lever 1 promoter, Lever 2 fluid) and a one-line verdict.
+7. Performance Parameters: explain the flow equations (Re, Pr, f, dP) as taught in Session B.
+8. Slide 14 figure: dashed centre line and two orange lines come from the source images; re-export if they should go.
+
+### C. Data and runs (slides 37 and 38 contain predicted values)
+9. Replace the predicted exergy points (smooth 400/600, improved 400/600, Ag-MgO 600) and the correlation runs (see RUN CHECKLIST in the grand file); refit with _scripts/fit_mirror_style.py; update slides 37 and 38, the page PDF and the workbooks.
+10. Rerun the 500 K cases with the Syltherm polynomials; make the effective Re equal (4,849 / 4,917 / 5,000 at present).
+11. Re = 5,000 at 600 K gives T_out about 690 K, above the 673 K limit of Syltherm 800: choose a higher Re or accept.
+12. Rerun the 6 flagged 500 K points (diverged, repaired or never run).
+
+### D. Thesis reconciliation (later, with the thesis file)
+13. Title: update to the proposal title.
+14. Mwesigye 2016a stated as "up to 170 %" (Intro) and "4-68 %" (Chapter 2).
+15. Chapter 5 eta_ex = 86.86 % against 35-37 % in Chapter 4.
+16. PEC(h) not defined in Chapter 3.
+17. Tube length 4000 against 2000 mm (heated length is 2.0 m); Table 3-1 promoter 25 mm against d_po/d_ti 0.15-0.25.
+18. Duplicated temperature contour (Figs 4-14c and 4-16c); grid dP 0.00 % against 0.53 %; LCR text (41 and 54-58) does not match the figure.
+19. Abstract says "higher specific heat" for Ag-MgO although its Cp is lower; Ag-MgO 1 % at Re 25,000 and 30,000 never run; 2 % column from Maxwell/Brinkman.
+20. Twist-pitch Re 20,000 PEC point adjusted (1.119 to 1.140).
+21. Smooth 500 K energy balance gives 15,538 W against 15,657 W imposed.
+22. Syltherm 800 properties: slides say temperature-dependent, the 500 K Fluent runs used constants.
+23. Section 4.4 correlations to be replaced by the mirror-style set once real data exist.
+
+### E. Support documents out of date
+24. Speaking script, Q&A preparation, Number trace, PLAN and BUILD notes still follow the old slide order and numbers (deck now has 41 slides).
