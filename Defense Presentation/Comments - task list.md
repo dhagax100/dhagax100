@@ -77,3 +77,7 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 - New citations for the references slides: Mwesigye 2014, Zhu 2017, Basbous 2016, Bellos and Tzivanidis 2018, Benabderrahmane 2016 (plus Mwesigye 2016a/b, Bellos 2016, Khan 2020, Nazir 2021).
 - Check: the overview slide still says entropy generation -59 % for Mwesigye 2016a; the thesis text only gives 4-68 % and 5-10 %.
 - Mean Mohammed 2022 / 2021 is deliberately not cited on these slides.
+
+## Update: physical model and literature
+- Nazir table slide removed. Mwesigye 2016a bullet on the overview now uses the thesis values (4-68 %, efficiency 5-10 %). Deck is 42 slides.
+- Physical Model slide: absorber-tube labels removed; dpo, tp dimensioned in engineering style; Pt marked over one full turn in a vector side view (the CAD side view shows only about 0.6 of a pitch); new front view with dpo, dpi, dti, dto, tp; twist-pitch equation removed. Front view is not to scale.
