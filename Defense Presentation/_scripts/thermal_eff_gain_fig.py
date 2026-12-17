@@ -31,7 +31,7 @@ fig.add_artist(plt.Line2D([0.11,0.97],[0.155,0.155],color=RED,lw=1))
 fig.savefig(out+"_gain.png",facecolor="white"); plt.close(fig)
 # ---- right: literature comparison
 fig=plt.figure(figsize=(5.9,3.0),dpi=300); ax=fig.add_axes([0.47,0.20,0.50,0.62])
-names=["Bellos 2017\n(internal fins)","Khan 2020\n(twisted tape)","Ahmed and Natarajan\n2019 (rings)","This work, Re = 30,000","This work, Re = 5,000"]
+names=["Bellos 2017b\n(internal fins)","Khan 2020\n(twisted tape)","Ahmed and Natarajan\n2019 (rings)","This work, Re = 30,000","This work, Re = 5,000"]
 vals=[0.82,1.17,2.50,1.7,5.0]; cols=["#8A8F98"]*3+[GREEN,GREEN]
 y=np.arange(5)[::-1]
 ax.barh(y,vals,color=cols,height=0.62)
