@@ -124,3 +124,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 
 ## Decisions
 - Q1 (A3): use 2000 mm everywhere; remove 4000 mm. (user, confirmed)
+- Q2a (A9, D4, E6): remove "density and specific heat" as the reason everywhere; state Ag-MgO came out best; NO limitation statement (user). Support: Ekiciler et al. 2021, J. Therm. Anal. Calorim., doi 10.1007/s10973-020-09717-5 (Ag-MgO/Syltherm 800 most efficient among Ag-ZnO, Ag-TiO2, Ag-MgO in a PTC receiver). Verify volume/pages before citing.
