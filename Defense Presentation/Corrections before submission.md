@@ -125,3 +125,8 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 ## Decisions
 - Q1 (A3): use 2000 mm everywhere; remove 4000 mm. (user, confirmed)
 - Q2a (A9, D4, E6): remove "density and specific heat" as the reason everywhere; state Ag-MgO came out best; NO limitation statement (user). Support: Ekiciler et al. 2021, J. Therm. Anal. Calorim., doi 10.1007/s10973-020-09717-5 (Ag-MgO/Syltherm 800 most efficient among Ag-ZnO, Ag-TiO2, Ag-MgO in a PTC receiver). Verify volume/pages before citing.
+- Q2b (A10, F2): recompute f from total pressure drop for all stages (user). Cause found: f0 used Delta-P (all friction), enhanced f used Fluent tau_wall (one wall), so f/f0 < 1.
+  - Computed so far (Delta-P based): twist pitch stage and final cases. f/f0 = 1.6-2.3 (always > 1). PEC falls below 1 for Re >= 10,000; about 1.02 at Re = 5,000.
+  - Twist pitch mean PEC (Delta-P): 200 mm 0.94 (excluding bad point), 300 mm 0.947, 400 mm 0.952.
+  - Data problems: Pt=200, Re=20,000 p_in = 9.81 Pa (neighbours ~80 Pa, corrupt). Fe2O3-GO tau_wall at Re 20,000 and 30,000 (and mdot at 30,000) equal Syltherm wall-thickness runs 28 and 30 (copy error). 0.5 % Re 25,000 mdot equals the 2 % value.
+  - Missing p_in: size stage (0.15, 0.20, 0.25 at tp 0.05), wall stage tp 0.15, hybrid screening (all three at 2 %), Ag-MgO 0.5 % and 2 %. Need the Fluent output files.
