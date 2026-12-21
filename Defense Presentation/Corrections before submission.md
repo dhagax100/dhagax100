@@ -149,3 +149,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (A3 part): Table 3-1 promoter rows (25 / 2 / 21 mm) replaced by one row 'Promoter dimensions (dpo, tp, dpi): See Table 3-2'.
 - DONE (A2, F4, A3 part): geometry paragraph rewritten (2000 mm, refers to Table 3-2, improved geometry 16.5/1.65 mm, stainless steel justified by strength, corrosion resistance and oil compatibility; low conductivity acknowledged). No '4000 mm' left in the thesis.
 - DONE (consistency with Table 3-2): pitch-stage geometry now dpo/dti = 0.23, tp/dpo = 0.07 in Section 4.2 intro, 4.2.1 (two paragraphs), Fig. 4-3 caption and its List of Figures entry.
+- DONE (A4 text): LCR description rewritten to match Fig. 3-2 and the flux equation (now Table 3-3). Total absorbed power check (15,661 W vs 15,657 W, 0.03 %) computed but NOT added to the thesis, per user decision. D3 (SolTrace appendix) still open.
