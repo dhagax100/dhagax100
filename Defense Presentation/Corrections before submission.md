@@ -164,3 +164,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (E3): 500 K and PTC operating range justified (para 587).
 - DONE (D8): techno-economic feasibility added to recommendation 2 (para 868).
 - DONE (E5): ways to raise PEC added to recommendation 2 (para 868).
+- SKIPPED (D2): boundary-layer thickness left out, per user.
