@@ -93,6 +93,7 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 | # | Note (transcribed) | Affects | Links |
 |---|---|---|---|
 | D1 | PV issue is not related? The efficiency is not right value? | S, T (PV 10-20 % claim) | register item A (PV citation) |
+- SKIPPED (D1): presentation-only, per user.
 | D2 | Thickness of thin boundary layer of your geometry? Re-check your results. | T | |
 | D3 | Slide 17: SolTrace, more details in Appendix. | T (appendix) | heat-flux profile, A4 |
 | D4 | Viscosity and thermal conductivity? Equations need to be checked. | T | A9 |
