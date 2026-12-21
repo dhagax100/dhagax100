@@ -160,3 +160,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (F1): smooth tube defined in para 570.
 - DONE (E1): reason for excluding glass envelope added (para 569). Missed fix: uncorrected 80.5-81.1% efficiency sentence removed (para 840).
 - DONE (E2): Bejan number meaning (para 686) and impact (para 832) added.
+- DONE (E3): 500 K and PTC operating range justified (para 587).
