@@ -159,3 +159,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (B2): k-e sentence rewritten without [40].
 - DONE (F1): smooth tube defined in para 570.
 - DONE (E1): reason for excluding glass envelope added (para 569). Missed fix: uncorrected 80.5-81.1% efficiency sentence removed (para 840).
+- DONE (E2): Bejan number meaning (para 686) and impact (para 832) added.
