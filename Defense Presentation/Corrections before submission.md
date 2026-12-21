@@ -151,3 +151,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (consistency with Table 3-2): pitch-stage geometry now dpo/dti = 0.23, tp/dpo = 0.07 in Section 4.2 intro, 4.2.1 (two paragraphs), Fig. 4-3 caption and its List of Figures entry.
 - DONE (A4 text): LCR description rewritten to match Fig. 3-2 and the flux equation (now Table 3-3). Total absorbed power check (15,661 W vs 15,657 W, 0.03 %) computed but NOT added to the thesis, per user decision. D3 (SolTrace appendix) still open.
 - DONE (A4 complete): added the short total-absorbed-power sentence (15,661 W vs Fluent 15,657 W) after the LCR description.
+- DECISION (A5): do NOT report the uncorrected thermal efficiency (user). A5 answered through the justification of the loss method (clue 6b rewrite).
