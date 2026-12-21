@@ -130,3 +130,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
   - Twist pitch mean PEC (Delta-P): 200 mm 0.94 (excluding bad point), 300 mm 0.947, 400 mm 0.952.
   - Data problems: Pt=200, Re=20,000 p_in = 9.81 Pa (neighbours ~80 Pa, corrupt). Fe2O3-GO tau_wall at Re 20,000 and 30,000 (and mdot at 30,000) equal Syltherm wall-thickness runs 28 and 30 (copy error). 0.5 % Re 25,000 mdot equals the 2 % value.
   - Missing p_in: size stage (0.15, 0.20, 0.25 at tp 0.05), wall stage tp 0.15, hybrid screening (all three at 2 %), Ag-MgO 0.5 % and 2 %. Need the Fluent output files.
+- Q2b FINAL (A10, F2, B3): keep the shear-based f (real Fluent data). Define it exactly (area-averaged wall shear on the absorber tube wall; excludes promoter surfaces and form drag). Explain f/f0 < 1 by this; state PEC is an upper bound; recommend a pressure-drop-based evaluation. No assumed pressure drops anywhere. (user)
