@@ -148,3 +148,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - Pending to match Table 3-2: Table 3-1 promoter rows (25/2/21 mm), para 570 geometry text, Section 4.2.1 and Fig. 4-3 caption (0.15/0.05 -> 0.23/0.07).
 - DONE (A3 part): Table 3-1 promoter rows (25 / 2 / 21 mm) replaced by one row 'Promoter dimensions (dpo, tp, dpi): See Table 3-2'.
 - DONE (A2, F4, A3 part): geometry paragraph rewritten (2000 mm, refers to Table 3-2, improved geometry 16.5/1.65 mm, stainless steel justified by strength, corrosion resistance and oil compatibility; low conductivity acknowledged). No '4000 mm' left in the thesis.
+- DONE (consistency with Table 3-2): pitch-stage geometry now dpo/dti = 0.23, tp/dpo = 0.07 in Section 4.2 intro, 4.2.1 (two paragraphs), Fig. 4-3 caption and its List of Figures entry.
