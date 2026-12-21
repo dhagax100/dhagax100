@@ -86,4 +86,38 @@ Source 2 of 3: Nurdin_MSc_with_comments_by_Dr_Ali.pdf (37 annotations; page = PD
 | C6 | 132-133 | "where that specific run was not completed, the wall temperature already reconciled for the concentration sweep..." and "The loss term is therefore not a cosmetic correction" |
 | C7 | 96 | "This is the same kind of corner effect seen at the winglet tips in the reference mesh study" |
 
-Source 3: pending.
+
+Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings marked [?].
+
+## Dr. Awad
+| # | Note (transcribed) | Affects | Links |
+|---|---|---|---|
+| D1 | PV issue is not related? The efficiency is not right value? | S, T (PV 10-20 % claim) | register item A (PV citation) |
+| D2 | Thickness of thin boundary layer of your geometry? Re-check your results. | T | |
+| D3 | Slide 17: SolTrace, more details in Appendix. | T (appendix) | heat-flux profile, A4 |
+| D4 | Viscosity and thermal conductivity? Equations need to be checked. | T | A9 |
+| D5 | Effect of Ag-MgO concentration results needs to be adjusted (legend): 0.5 %, 1 %, 2 %. | T, S | A11 |
+| D6 | At Re = 15,000 what is happening? Give more explanation? Provide contours? | T | A10, A11 |
+| D7 | The validation should be clarified. | T | A6, LS-2, Sheikholeslami removal |
+| D8 | Techno-economic feasibility should be mentioned in point 2 of the recommendations. | T, S | |
+
+## Committee (sheet dated 17/12/26)
+| # | Note (transcribed) | Affects |
+|---|---|---|
+| E1 | Did you include the glass tube or not? | T (state clearly) |
+| E2 | What does Bejan number mean? What is its impact? | T |
+| E3 | Why the inlet temperature 500 K = 227 C? What is the operating temperature of a PTC? | T |
+| E4 | Where is the experimental validation? | T |
+| E5 | What ways can you use to increase the PEC for the geometry? | T (recommendations) |
+| E6 | Why is 1 % concentration the best? 2 % should be the best one? What is the reason? | T | 
+| E7 | eta_th at Re = 5,000 is the best? What happened after this value of Re? | T |
+
+## Dr. Ali (handwritten)
+| # | Note (transcribed) | Affects | Links |
+|---|---|---|---|
+| F1 | Define the smooth tube clearly. | T | |
+| F2 | Define the friction factor; it should be calculated from all walls to get the shear stress. | T | B3 |
+| F3 | Add the table of thermophysical properties for all nanoparticles. | T | Table 3-5 (viscosity missing) |
+| F4 | Correct the stainless inserts (k). | T | A2 |
+| F5 | Highlight the text of using AI. | T | C1-C7 |
+| F6 | Write an acknowledgment of using AI. | T | |
