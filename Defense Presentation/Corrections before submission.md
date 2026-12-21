@@ -153,3 +153,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (A4 complete): added the short total-absorbed-power sentence (15,661 W vs Fluent 15,657 W) after the LCR description.
 - DECISION (A5): do NOT report the uncorrected thermal efficiency (user). A5 answered through the justification of the loss method (clue 6b rewrite).
 - DONE (A12): entropy paragraph (Section 4.3.3) no longer credits 'thermal conductivity enhancement'; corrected the description of ref [42] (nanofluid only, no insert, entropy reduction up to about 30 %); mechanism now higher h -> lower wall-to-fluid temperature difference.
+- DONE (A6, B4): Table 3-5 mesh 4 Nu 192.48 (Fluent value per user), Nu difference column 9.06 / 2.17 / 0.15 (relative to finer mesh); text: 0.15 % and 0.53 %, oscillatory convergence with uncertainty about ±1.1 % (Nu) and ±0.6 % (dP) per Celik et al. [151]; grid-study conditions justified with production y+ < 0.1. Reference [151] added.
