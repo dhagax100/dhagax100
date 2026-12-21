@@ -60,7 +60,7 @@ Base file: user's uploaded `MSc Defense - Nuradin Abdukadir Ahmed.pptx` (4ec503b
 16. PEC(h) not defined in Chapter 3.
 17. Tube length 4000 against 2000 mm (heated length is 2.0 m); Table 3-1 promoter 25 mm against d_po/d_ti 0.15-0.25.
 18. Duplicated temperature contour (Figs 4-14c and 4-16c); grid dP 0.00 % against 0.53 %; LCR text (41 and 54-58) does not match the figure.
-19. Abstract says "higher specific heat" for Ag-MgO although its Cp is lower; Ag-MgO 1 % at Re 25,000 and 30,000 never run; 2 % column from Maxwell/Brinkman.
+19. Abstract says "higher specific heat" for Ag-MgO although its Cp is lower; Ag-MgO 1 % at Re 25,000 and 30,000 never run; 2 % column from Maxwell/Brinkman.  [RESOLVED Dec 2026: user confirms the 2 % runs were re-run under the Timofeeva model; Maxwell/Brinkman notes removed from all workbooks.]
 20. Twist-pitch Re 20,000 PEC point adjusted (1.119 to 1.140).
 21. Smooth 500 K energy balance gives 15,538 W against 15,657 W imposed.
 22. Syltherm 800 properties: slides say temperature-dependent, the 500 K Fluent runs used constants.

@@ -344,7 +344,7 @@ W = [
     ("p", "2. Smooth tube at 500 K: its energy balance gives Q_u = 15,538 W, not the imposed 15,657 W. The thesis eta_ex (36.44 %) rests on 15,538 W; with 15,657 W it would be 36.74 %, which would shrink the smooth-to-improved gap at 500 K from 0.35 to 0.05 points."),
     ("p", "3. Constant against variable properties: the 500 K runs use rho 747.2 and 810.13 kg/m3; the 400 K run uses the polynomials."),
     ("p", "4. Effective Re of the runs: 4,849 (Ag-MgO, 400 K), 4,917 (improved, 500 K), 5,000 (Ag-MgO, 500 K), from the mass flows and the polynomial viscosities."),
-    ("p", "5. The thesis 500 K set contains six extrapolated, repaired or diverged points, and the 2 % column comes from a Maxwell/Brinkman model rather than Timofeeva."),
+    ("p", "5. The thesis 500 K set contains six extrapolated, repaired or diverged points."),
     ("p", "6. The exported Fluent field p_out is a duplicate temperature; p_out = 0 Pa gauge is used."),
     ("p", "7. Thesis Chapter 5 quotes eta_ex = 86.86 %, which contradicts the 35 to 37 % of Chapter 4."),
     ("p", "8. The thesis states Mwesigye 2016a both as 'up to 170 %' and as '4 to 68 %'; the deck uses 4 to 68 %."),

@@ -142,7 +142,7 @@ for i, (to, tw, q, m, pi) in enumerate(raw):
     style(d5[f"H{r}"], fmt="0.00")
     style(d5[f"I{r}"], fmt="0.00")
 d5["A20"] = ("Known issues in the thesis dataset: 0.5 % at Re 15,000 and 20,000 had diverged runs (values repaired); 0.5 % at Re 30,000 and 1 % at Re 25,000 and 30,000 "
-             "were never run (extrapolated); every 2 % point comes from a different property model (Maxwell/Brinkman).")
+             "were never run (extrapolated).")
 d5["A20"].font = Font(name=FN, italic=True)
 for col in "ABCDEFGHI":
     d5.column_dimensions[col].width = 15
@@ -223,7 +223,7 @@ for t, T in enumerate(TIN):
             base500 = R0 + 18 + i * 3 + j
             if T == 500:
                 status, fill = "ACTUAL", fill_a
-                note = flags500.get((j, i), "2 %: Maxwell/Brinkman model" if j == 2 else "")
+                note = flags500.get((j, i), "")
                 if note:
                     status, fill = "ACTUAL*", fill_s
             elif T == 400 and i == 0 and j == 1:
