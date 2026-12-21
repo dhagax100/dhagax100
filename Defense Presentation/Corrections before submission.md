@@ -165,3 +165,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (D8): techno-economic feasibility added to recommendation 2 (para 868).
 - DONE (E5): ways to raise PEC added to recommendation 2 (para 868).
 - SKIPPED (D2): boundary-layer thickness left out, per user.
+- SKIPPED (D3): SolTrace appendix left out, per user.
