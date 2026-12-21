@@ -121,3 +121,6 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 | F4 | Correct the stainless inserts (k). | T | A2 |
 | F5 | Highlight the text of using AI. | T | C1-C7 |
 | F6 | Write an acknowledgment of using AI. | T | |
+
+## Decisions
+- Q1 (A3): use 2000 mm everywhere; remove 4000 mm. (user, confirmed)
