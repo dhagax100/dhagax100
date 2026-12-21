@@ -1,0 +1,40 @@
+# Corrections before submission (do not apply until the user says go)
+
+Source 1 of 3: Nurdin_MSc_comments_by_Dr_Ali.docx (Dr. Ali). Page numbers refer to the thesis.
+Affects: T = thesis, S = slides.
+
+## Major
+| # | Page | Comment (as given) | Action (as given) | Affects |
+|---|---|---|---|---|
+| A1 | xviii, Abstract | Says Ag-MgO wins due to "higher density and specific heat"; it has the lowest Cp of the three (p. 102). Says correlations depend on inlet temperature, but T_in was fixed at 500 K (p. 114). | Correct both statements so the abstract matches the results. | T |
+| A2 | 63 | Stainless steel described as "high thermal conductivity, low density": factually wrong. | Correct the justification for the material choice. | T |
+| A3 | 62, 64 | Absorber length 4000 mm in text, 2000 mm in Table 3-1; length sets aperture area and efficiency. | Confirm the simulated length and use it consistently, including in the efficiency calculation. Add a table of actual dimensions of every simulated geometry. | T (S check) |
+| A4 | 68 | Heat-flux text (LCR ~41 upper half, zero at bottom, 90-270 deg as upper half) contradicts Table 3-2 and Fig. 3-2. | Rewrite to match the figure and the UDF. State total absorbed power and check it against Q_u. | T |
+| A5 | 72-73 | Heat-loss correction added after the simulation; combines evacuated-receiver emittance (0.095) with bare-tube wind convection, so represents no real receiver. | Justify or present as a rough estimate. Report the uncorrected efficiency alongside and state the limitation. | T, S |
+| A6 | 74 | Grid study at 300 K with uniform 1000 W/m2, not representative of production runs; Nu does not converge monotonically. | Justify conditions. Estimate discretization uncertainty (GCI) from existing meshes and report it. | T, S |
+| A7 | 85, 91, 96 | PEC differences used to select geometry (0.02-0.25 % pitch, ~1-3 % size and thickness) are within numerical/validation uncertainty (Nu up to 9 %). | Compare differences with the uncertainty estimate and soften the selection claims. | T, S |
+| A8 | 95 | "Run-to-run numerical variation" should not occur in deterministic steady RANS; points to incomplete convergence. | Provide residual and monitor histories and discuss convergence. | T |
+| A9 | 102 | k and mu identical for all hybrids; at fixed Re density does not enter the single-phase problem, so the density/Cp explanation is not physical. Gnielinski with his properties gives h/h0 ~1.03-1.07 vs reported 1.40. | Check post-processing (properties used in h, Nu, Re). Compare with Gnielinski using nanofluid properties; correct the explanation. | T, S |
+| A10 | 105 | f/f0 ranges 0.82-1.17 between concentrations; for Newtonian single-phase at same Re it should be ~1. | Check f0 reference and post-processing. Explain the scatter or flag it as numerical. | T, S |
+| A11 | 106 | h at 2 % (581) far below 0.5 % and 1 % (~806 W/m2K); h/h0 = 1.73 and PEC = 1.85 not physically plausible. | Check with an energy balance and Gnielinski. If unexplained, flag and remove from conclusions. | T, S |
+| A12 | 110 | Entropy reduction credited to "thermal conductivity enhancement", contradicting p. 102. | Make the physical explanation consistent across sections. | T |
+| A13 | 111 | Ag-MgO Re = 25,000 and 30,000 not completed; wall temperatures from another sweep reused. | Mark reused points clearly in Fig. 4-18 and the text. | T, S |
+| A14 | 115 | Fits weak (R2 0.81, 0.66). Claim that heat transfer and friction "both increase" with concentration contradicts Section 4.3.2. | Correct the statement; present Eqs. 4.1-4.2 as limited-accuracy interpolations. | T (S check) |
+
+## Minor
+| # | Page | Comment | Action | Affects |
+|---|---|---|---|---|
+| A15 | vi-viii | TOC page numbers wrong (Chapter 3 listed 83, starts 62); page numbers run into titles. | Regenerate the TOC. | T |
+| A16 | 86 | Fig. 4-2 caption says "twist pitch ratio" but values are in mm. | Correct the caption. | T |
+| A17 | 87 | "Discussed qualitatively in Section 4.2.1" refers to its own section. | Correct the reference. | T |
+| A18 | 97 | "Mechanism identified in Section 4.2.3" refers to its own section. | Correct the reference. | T |
+| A19 | 102 | Fig. 4-7(c) cited where Fig. 4-13(c) is meant. | Correct the figure number. | T |
+| A20 | 105 | Fig. 4-10(a)-(d) cited where Fig. 4-15(a)-(d) is meant. | Correct the figure number. | T |
+| A21 | 113 | "Ranking in Section 4.3.4" refers to its own section. | Correct the reference. | T |
+
+## Links to issues already on our register
+- A4 = the Fig. 3-2 text mismatch already logged. A6 = the mesh-table Nu inconsistency already logged.
+- A9 conflicts with what the slides now say (Ag-MgO wins through density and Cp). A3: slides and workbooks use 2.0 m and A_a = 19.31 m2.
+- A13: the 25k/30k Ag-MgO points are used on the Thermal Efficiency and exergy gain slides.
+
+Sources 2 and 3: pending.
