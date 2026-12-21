@@ -158,3 +158,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (A8): run-to-run wording removed (paras 794, 810); monitor-based convergence sentence added to methods (user confirmed outlet T and wall shear monitored).
 - DONE (B2): k-e sentence rewritten without [40].
 - DONE (F1): smooth tube defined in para 570.
+- DONE (E1): reason for excluding glass envelope added (para 569). Missed fix: uncorrected 80.5-81.1% efficiency sentence removed (para 840).
