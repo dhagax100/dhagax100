@@ -157,3 +157,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - DONE (A7): selection claims softened in 4.2.1/4.2.2/4.2.3 and conclusions, supported by contours (Figs 4-3, 4-4, 4-7, 4-10).
 - DONE (A8): run-to-run wording removed (paras 794, 810); monitor-based convergence sentence added to methods (user confirmed outlet T and wall shear monitored).
 - DONE (B2): k-e sentence rewritten without [40].
+- DONE (F1): smooth tube defined in para 570.
