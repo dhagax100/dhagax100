@@ -37,4 +37,53 @@ Affects: T = thesis, S = slides.
 - A9 conflicts with what the slides now say (Ag-MgO wins through density and Cp). A3: slides and workbooks use 2.0 m and A_a = 19.31 m2.
 - A13: the 25k/30k Ag-MgO points are used on the Thermal Efficiency and exergy gain slides.
 
-Sources 2 and 3: pending.
+
+Source 2 of 3: Nurdin_MSc_with_comments_by_Dr_Ali.pdf (37 annotations; page = PDF page). Items already in Source 1 are mapped, new ones numbered B.
+
+## Same as Source 1 (extra detail only)
+| PDF p | Note (as given) | Maps to |
+|---|---|---|
+| 18 | Ag-MgO has the lowest specific heat of the three hybrids. | A1 |
+| 83, 85 | Here 4000 mm, in Table 3-1 2000 mm, fix. | A3 |
+| 84 | SS has higher density than aluminum, comparable to copper, and extremely low conductivity compared to both. | A2 |
+| 89 | LCR is not uniform on the upper half; how did you get it? Rewrite; find total absorbed power vs Q_u. | A4 |
+| 94 | Report the uncorrected efficiency; state as a limitation. | A5 |
+| 95 | Nu did not become mesh independent; do you need more meshes? | A6 (plus B4) |
+| 108 | Twist pitch ratio is unitless. / Same section (4.2.1). | A16, A17 |
+| 116 | CFD is deterministic; maybe not converged; provide the convergence criteria. | A8 |
+| 118 | Same section (4.2.3). | A18 |
+| 123 | Match abstract and this, or find another explanation. Fix Re: Eq. 3.32 makes Nu depend on Pr, which only depends on cp (k, mu constant) and Ag-MgO has the lowest cp. Check the simulation properties. | A9 |
+| 123 | Run-to-run variation should not exist; from Petukhov (3.33) at fixed Re the ratio should be 1. | A10 |
+| 123 | 4-7c does not show this. | A19 |
+| 126 | You mean 4-15. | A20 |
+| 127 | 2 % means higher loading, should give higher h; something is off in the simulation. | A11 |
+| 131 | What thermal conductivity enhancement? k is constant in your work. | A12 |
+| 132 | Reused wall-temperature sentence: not clear. | A13 |
+| 134 | Same section (4.3.4). | A21 |
+| 136 | Heat transfer and friction both increase: Section 4.3.2 says otherwise. | A14 |
+
+## New in Source 2
+| # | PDF p | Marked text | Note (as given) | Affects |
+|---|---|---|---|---|
+| B1 | 6 | TABLE OF CONTENTS | Renumber all sections. | T |
+| B2 | 87 | "In the reference methodology, the realizable k-e turbulence model was used ... [40]." | Not good writing. | T |
+| B3 | 92 | "where tau_w is the wall shear stress." | How did you find the shear stress in the simulation? Mention the surface. | T |
+| B4 | 95 | Nu in grid table | Do you need more meshes? | T |
+| B5 | 136 | R2 = 0.66 | Weak fit. Make a better fit. (Source 1 A14 says present as limited-accuracy; decide.) | T |
+| B6 | 142 | Ref [26] Choi and Eastman 1995 | Never cited. | T |
+| B7 | 145 | Ref [57] Bellos, Tzivanidis, Tsimpoukis 2018 | Wrong link. | T |
+| B8 | 146 | Ref [67] Incropera and DeWitt 2006 | 2006 edition has Lavine and Bergman added. | T, S (references slide) |
+| B9 | 155 | Ref [148] Bejan 1996 | Wrong link. | T |
+
+## "AI clue" flags (examiner marks text that reads as AI-written)
+| # | PDF p | Marked text |
+|---|---|---|
+| C1 | 80 | "If time permits, this research may briefly discuss" |
+| C2 | 102 | "This study is relevant to the present work because it uses the same CFD platform, the same turbulence modelling approach," |
+| C3 | 95 | "...and the pressure drop difference is 0.00%." |
+| C4 | 107 | "not because it wins by a wide margin, but because" |
+| C5 | 123 | "confirmed directly against the solver's own material data," |
+| C6 | 132-133 | "where that specific run was not completed, the wall temperature already reconciled for the concentration sweep..." and "The loss term is therefore not a cosmetic correction" |
+| C7 | 96 | "This is the same kind of corner effect seen at the winglet tips in the reference mesh study" |
+
+Source 3: pending.
