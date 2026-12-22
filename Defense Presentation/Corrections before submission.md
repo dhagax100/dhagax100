@@ -168,3 +168,5 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - SKIPPED (D3): SolTrace appendix left out, per user.
 - SKIPPED (F3): property note under Table 3-6 not needed, per user.
 - SKIPPED (D7, E4): validation clarification not needed, per user.
+- SKIPPED (E7): answered verbally, per user.
+- DONE (Fig 4-15 mismatch): panels (c) h/h0 and (d) PEC(h) redrawn from the Fluent data in Grand_Concen_File (same style); values now match the text (Re 30,000: h/h0 1.73/1.74/1.25, PEC 1.85/1.74/1.25).
