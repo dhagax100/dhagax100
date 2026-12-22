@@ -171,3 +171,10 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - SKIPPED (E7): answered verbally, per user.
 - DONE (Fig 4-15 mismatch): panels (c) h/h0 and (d) PEC(h) redrawn from the Fluent data in Grand_Concen_File (same style); values now match the text (Re 30,000: h/h0 1.73/1.74/1.25, PEC 1.85/1.74/1.25).
 - DONE (B3, F2 wording): para 664 now defines tau_w as the area-weighted average wall shear stress on the absorber tube inner surface. A10/F2 full fix (pressure-drop f for ~78 cases) to be raised with Dr. Ali in the response file.
+- DONE (A16): Fig. 4-2 caption and list entry "twist pitch ratio" -> "twist pitch".
+- DONE (A17, A18, A21 + two more found): self-references in paras 769, 775, 798, 816, 827, 843 replaced with "above"/"earlier in this section".
+- DONE (A19): para 812 Figure 4-7(c) -> 4-13(c). (A20): paras 819, 820 Figure 4-10 -> 4-15; para 797 "as in Figure 4-10(c)" -> 4-7(c).
+- RESOLVED (B6): Choi [26] is cited in para 516 ("[2,26]"); no change needed.
+- DONE (B7): [57] DOI -> 10.1016/j.rser.2018.03.091 (Crossref verified). (B9): [148] DOI -> 10.1201/9781482239171 (Crossref verified). (B8): [67] authors Incropera, DeWitt, Bergman, Lavine.
+- DONE (A15, B1): TOC, List of Tables, List of Figures page numbers regenerated from a rendered PDF (all 100+ entries verified); AI declaration added to TOC; broken "page-before-tab" entries fixed.
+- OPEN for response file: A10/F2 full fix (pressure-drop friction factor, ~78 cases) to be asked of Dr. Ali.
