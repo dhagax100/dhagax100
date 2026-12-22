@@ -170,3 +170,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - SKIPPED (D7, E4): validation clarification not needed, per user.
 - SKIPPED (E7): answered verbally, per user.
 - DONE (Fig 4-15 mismatch): panels (c) h/h0 and (d) PEC(h) redrawn from the Fluent data in Grand_Concen_File (same style); values now match the text (Re 30,000: h/h0 1.73/1.74/1.25, PEC 1.85/1.74/1.25).
+- DONE (B3, F2 wording): para 664 now defines tau_w as the area-weighted average wall shear stress on the absorber tube inner surface. A10/F2 full fix (pressure-drop f for ~78 cases) to be raised with Dr. Ali in the response file.
