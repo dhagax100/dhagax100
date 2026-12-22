@@ -167,3 +167,4 @@ Source 3 of 3: handwritten sheets (two photos). Transcribed; uncertain readings 
 - SKIPPED (D2): boundary-layer thickness left out, per user.
 - SKIPPED (D3): SolTrace appendix left out, per user.
 - SKIPPED (F3): property note under Table 3-6 not needed, per user.
+- SKIPPED (D7, E4): validation clarification not needed, per user.
