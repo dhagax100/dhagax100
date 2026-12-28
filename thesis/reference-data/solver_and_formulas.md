@@ -230,13 +230,13 @@ Eqs 3.26/3.27/3.30 use separate volume fractions per particle type (φp1, φp2) 
 
 | Concentration | ρ_hnf (kg/m³) | Cp_hnf (J/kg·K) | k_hnf (W/m·K) | μ_hnf (Pa·s) |
 |---|---|---|---|---|
-| 0.5% | 778.76 | 1892.68 | 0.09772 | **0.000853** |
-| 1.0% | 810.13 | 1828.07 | 0.09934 | **0.0008761** |
-| 2.0% | 873.06 | 1713.01 | 0.10198 | 0.0008835 |
+| 0.5% | 778.76 | 1892.68 | 0.09772 | 0.000858 |
+| 1.0% | 810.13 | 1828.07 | 0.09934 | 0.000896 |
+| 2.0% | 873.06 | 1713.01 | 0.10198 | 0.00103 |
 
 All four values per concentration confirmed directly from Fluent's own Materials panel (`ag-mgo-at-0.5%-phi-&-50:50-split`, `ag-mgo-at-1%-phi-&-50:50-split`, `ag-mgo-at-2%-phi-&-50:50-split` — screenshots, 2026-11-17). Treat this table as final for Ag-MgO; do not recompute from Eq 3.26/3.27/3.29/3.30.
 
-**Note on viscosity:** these values (0.000853 → 0.0008761 → 0.0008835 across 0.5%→1%→2%) are close to the base-fluid viscosity and barely increase with concentration — they do not match the shape-based Eq 3.30 prediction (which would roughly double μ_bf by 2%, computed earlier in this conversation from the mixing formula above). This discrepancy should be flagged/reconciled in the methodology chapter rather than silently resolved either way.
+**Note on viscosity (RESOLVED Dec 2026):** the correct viscosities are the Timofeeva brick values from Eq. (3.31), μ_bf(1 + 1.9φ + 471.4φ²) with μ_bf = 0.00084 Pa·s: 0.000858 (0.5%), 0.000896 (1%), 0.00103 Pa·s (2%). Nuradin confirmed 0.00103 Pa·s at 2% is the real value; the earlier 0.000853 / 0.0008761 / 0.0008835 entries were not corrected at the time.
 
 (Al₂O₃, MWCNT, Ag, MgO property data — not in Mohammed et al. 2022 at all, since that paper doesn't use those nanoparticles. Still needs its own literature search, as already logged in `decision_log.md`.)
 
